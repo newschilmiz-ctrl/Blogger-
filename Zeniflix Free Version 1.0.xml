@@ -18,7 +18,7 @@ Features:     Instant Live Search, Category Filter,
 
 /*
 <!-- Variable definitions -->
-<Variable name="keycolor" description="Primary Accent Color" type="color" default="#2563EB" value="#2563EB"/>
+<Variable name="keycolor" description="Primary Accent Color" type="color" default="#D9480F" value="#D9480F"/>
 
 <Group description="Theme Options">
     <Variable name="darkmode" description="Default Dark Mode (1px = On)" type="length" default="0px" min="0px" max="1px" value="0px"/>
@@ -42,25 +42,25 @@ Features:     Instant Live Search, Category Filter,
 </Group>
 
 <Group description="Colors (Light Mode)">
-    <Variable name="main.color" description="Primary Brand Color" type="color" default="#2563EB" value="#2563EB"/>
-    <Variable name="main.hover.color" description="Primary Hover Color" type="color" default="#1D4ED8" value="#1D4ED8"/>
-    <Variable name="background.color" description="Page Background" type="color" default="#F8FAFC" value="#F8FAFC"/>
+    <Variable name="main.color" description="Primary Brand Color" type="color" default="#D9480F" value="#D9480F"/>
+    <Variable name="main.hover.color" description="Primary Hover Color" type="color" default="#B83B0B" value="#B83B0B"/>
+    <Variable name="background.color" description="Page Background" type="color" default="#F7F6F2" value="#F7F6F2"/>
     <Variable name="body.background" description="Background" type="background" color="$(background.color)" default="$(color) none repeat scroll top left" value="$(color) none repeat scroll top left"/>
-    <Variable name="outer.bg" description="Surface Background" type="color" default="#F8FAFC" value="#F8FAFC"/>
+    <Variable name="outer.bg" description="Surface Background" type="color" default="#F7F6F2" value="#F7F6F2"/>
     <Variable name="widget.bg" description="Card Background" type="color" default="#FFFFFF" value="#FFFFFF"/>
-    <Variable name="title.color" description="Heading Color" type="color" default="#0F172A" value="#0F172A"/>
-    <Variable name="text.color" description="Body Text Color" type="color" default="#475569" value="#475569"/>
-    <Variable name="meta.color" description="Muted Meta Color" type="color" default="#64748B" value="#64748B"/>
+    <Variable name="title.color" description="Heading Color" type="color" default="#18181B" value="#18181B"/>
+    <Variable name="text.color" description="Body Text Color" type="color" default="#4A4A52" value="#4A4A52"/>
+    <Variable name="meta.color" description="Muted Meta Color" type="color" default="#78777F" value="#78777F"/>
 </Group>
 
 <Group description="Header and Footer">
-    <Variable name="header.bg" description="Header Background" type="color" default="#FFFFFF" value="#FFFFFF"/>
-    <Variable name="header.color" description="Header Text Color" type="color" default="#0F172A" value="#0F172A"/>
-    <Variable name="header.hover.color" description="Header Hover Color" type="color" default="$(main.color)" value="#2563EB"/>
-    <Variable name="footer.bg" description="Footer Background" type="color" default="#0F172A" value="#0F172A"/>
-    <Variable name="footer.color" description="Footer Heading Color" type="color" default="#F8FAFC" value="#F8FAFC"/>
-    <Variable name="footer.text.color" description="Footer Text Color" type="color" default="#94A3B8" value="#94A3B8"/>
-    <Variable name="footerbar.bg" description="Footer Bottom Bar" type="color" default="#0B1120" value="#0B1120"/>
+    <Variable name="header.bg" description="Header Background" type="color" default="#F7F6F2" value="#F7F6F2"/>
+    <Variable name="header.color" description="Header Text Color" type="color" default="#18181B" value="#18181B"/>
+    <Variable name="header.hover.color" description="Header Hover Color" type="color" default="$(main.color)" value="#D9480F"/>
+    <Variable name="footer.bg" description="Footer Background" type="color" default="#EFECE6" value="#EFECE6"/>
+    <Variable name="footer.color" description="Footer Heading Color" type="color" default="#18181B" value="#18181B"/>
+    <Variable name="footer.text.color" description="Footer Text Color" type="color" default="#5C5B63" value="#5C5B63"/>
+    <Variable name="footerbar.bg" description="Footer Bottom Bar" type="color" default="#E7E3DB" value="#E7E3DB"/>
 </Group>
 
 <Group description="Tool Page Options">
@@ -73,9 +73,9 @@ Features:     Instant Live Search, Category Filter,
 
 <!-- Hidden Comments Variables -->
 <Variable name="body.background.color" description="Comments Background" hideEditor="true" type="color" default="rgba(255,255,255,0)" value="rgba(255,255,255,0)"/>
-<Variable name="body.title.color" description="Comments Color" hideEditor="true" type="color" default="$(title.color)" value="#0F172A"/>
-<Variable name="body.text.color" description="Comments Text Color" hideEditor="true" type="color" default="$(text.color)" value="#475569"/>
-<Variable name="body.link.color" description="Comments Link Color" hideEditor="true" type="color" default="$(main.color)" value="#2563EB"/>
+<Variable name="body.title.color" description="Comments Color" hideEditor="true" type="color" default="$(title.color)" value="#18181B"/>
+<Variable name="body.text.color" description="Comments Text Color" hideEditor="true" type="color" default="$(text.color)" value="#4A4A52"/>
+<Variable name="body.link.color" description="Comments Link Color" hideEditor="true" type="color" default="$(main.color)" value="#D9480F"/>
 <Variable name="body.text.font" description="Comments Font 1" hideEditor="true" type="font" default="normal 400 14px Roboto, sans-serif" value="normal 400 14px Roboto, sans-serif"/>
 <Variable name="body.action.font.large" description="Comments Font 2" hideEditor="true" type="font" default="normal 600 14px Roboto, sans-serif" value="normal 600 14px Roboto, sans-serif"/>
 */
@@ -84,23 +84,23 @@ Features:     Instant Live Search, Category Filter,
    1. CSS CUSTOM PROPERTIES (LIGHT & DARK THEME TOKENS)
    ========================================================================== */
 :root {
-  --body-font: 'Inter', '$(main.font.family)', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --title-font: 'Plus Jakarta Sans', '$(title.font.family)', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --menu-font: 'Inter', '$(menu.font.family)', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --mono-font: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --body-font: 'DM Sans', '$(main.font.family)', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --title-font: 'Bricolage Grotesque', '$(title.font.family)', -apple-system, BlinkMacSystemFont, sans-serif;
+  --menu-font: 'DM Sans', '$(menu.font.family)', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono-font: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --container-width: $(row.width);
   --sidebar-width: $(sidebar.width);
 
   --main-color: $(main.color);
   --main-hover: $(main.hover.color);
-  --main-soft: rgba(37, 99, 235, 0.10);
-  --main-ring: rgba(37, 99, 235, 0.24);
+  --main-soft: rgba(217, 72, 15, 0.09);
+  --main-ring: rgba(217, 72, 15, 0.18);
 
   --bg-page: $(background.color);
   --bg-surface: $(widget.bg);
-  --bg-subtle: #F1F5F9;
-  --bg-header: rgba(255, 255, 255, 0.88);
+  --bg-subtle: #EFECE6;
+  --bg-header: rgba(247, 246, 242, 0.92);
   --header-solid: $(header.bg);
   --header-color: $(header.color);
   --header-hover: $(header.hover.color);
@@ -109,56 +109,60 @@ Features:     Instant Live Search, Category Filter,
   --ink-secondary: $(text.color);
   --ink-muted: $(meta.color);
 
-  --border-color: #E2E8F0;
-  --border-strong: #CBD5E1;
+  --border-color: #E4E0D8;
+  --border-strong: #CFC9BE;
 
   --footer-bg: $(footer.bg);
   --footer-heading: $(footer.color);
   --footer-text: $(footer.text.color);
   --footerbar-bg: $(footerbar.bg);
 
-  --success-color: #10B981;
-  --warning-color: #F59E0B;
-  --danger-color: #EF4444;
+  --success-color: #15803D;
+  --warning-color: #B45309;
+  --danger-color: #DC2626;
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
   --radius-pill: 9999px;
 
-  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
-  --shadow-lg: 0 20px 40px -12px rgba(15, 23, 42, 0.16);
-  --transition: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --shadow-xs: 0 1px 0 rgba(24, 24, 27, 0.04);
+  --shadow-sm: 0 2px 6px rgba(24, 24, 27, 0.05);
+  --shadow-md: 0 10px 24px -8px rgba(24, 24, 27, 0.10);
+  --shadow-lg: 0 20px 44px -14px rgba(24, 24, 27, 0.18);
+  --transition: 150ms ease;
 }
 
 html.is-dark {
-  --bg-page: #0B1120;
-  --bg-surface: #111827;
-  --bg-subtle: #1E293B;
-  --bg-header: rgba(11, 17, 32, 0.86);
-  --header-solid: #0F172A;
-  --header-color: #F8FAFC;
-  --header-hover: #60A5FA;
+  --bg-page: #121214;
+  --bg-surface: #1A1A1D;
+  --bg-subtle: #242429;
+  --bg-header: rgba(18, 18, 20, 0.92);
+  --header-solid: #121214;
+  --header-color: #F4F4F5;
+  --header-hover: #FB923C;
 
-  --main-soft: rgba(59, 130, 246, 0.16);
-  --main-ring: rgba(59, 130, 246, 0.35);
+  --main-color: #F97316;
+  --main-hover: #EA580C;
+  --main-soft: rgba(249, 115, 22, 0.14);
+  --main-ring: rgba(249, 115, 22, 0.28);
 
-  --ink-primary: #F8FAFC;
-  --ink-secondary: #CBD5E1;
-  --ink-muted: #94A3B8;
+  --ink-primary: #F4F4F5;
+  --ink-secondary: #B4B4BE;
+  --ink-muted: #868692;
 
-  --border-color: rgba(148, 163, 184, 0.16);
-  --border-strong: rgba(148, 163, 184, 0.28);
+  --border-color: #2A2A30;
+  --border-strong: #3E3E48;
 
-  --footer-bg: #070B14;
-  --footerbar-bg: #04070D;
+  --footer-bg: #161619;
+  --footer-heading: #F4F4F5;
+  --footer-text: #9A9AA6;
+  --footerbar-bg: #0E0E10;
 
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.32);
-  --shadow-md: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
+  --shadow-xs: 0 1px 0 rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.38);
+  --shadow-md: 0 12px 28px -8px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.72);
 }
 
 html.rtl {
@@ -287,47 +291,46 @@ body.has-sticky-header #header-wrapper {
 }
 
 .header-inner {
-  height: 66px;
+  height: 60px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 18px;
 }
 
 .header-brand-wrap {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   flex-shrink: 0;
 }
 
 .brand-logo-link {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   color: var(--header-color);
   font-family: var(--title-font);
   font-weight: 800;
-  font-size: 19px;
-  letter-spacing: -0.03em;
+  font-size: 18.5px;
+  letter-spacing: -0.025em;
 }
 
 .brand-logo-link img {
-  max-height: 34px;
+  max-height: 32px;
   width: auto;
   object-fit: contain;
 }
 
 .brand-mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--main-color);
-  color: #FFFFFF;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: var(--ink-primary);
+  color: var(--bg-page);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
   flex-shrink: 0;
 }
 
@@ -344,7 +347,8 @@ body.has-sticky-header #header-wrapper {
   flex: 1;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  padding-left: 14px;
   min-width: 0;
 }
 
@@ -537,7 +541,7 @@ html.is-dark .icon-sun { display: block; }
 html.is-dark .icon-moon { display: none; }
 
 /* ==========================================================================
-   4. HOMEPAGE HERO TOOL-FINDER SECTION
+   4. HOMEPAGE DIRECTORY MASTHEAD (UTILITY-FIRST, ZERO FLUFF)
    ========================================================================== */
 body:not(.is-home) #hero-wrapper {
   display: none;
@@ -545,84 +549,75 @@ body:not(.is-home) #hero-wrapper {
 
 #hero-wrapper {
   position: relative;
-  padding: 54px 0 38px;
+  padding: 34px 0 30px;
   border-bottom: 1px solid var(--border-color);
-  background-color: var(--bg-surface);
-  background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-color: var(--bg-page);
 }
 
 .hero-inner {
-  max-width: 760px;
-  margin: 0 auto;
-  text-align: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 24px 36px;
+  align-items: end;
 }
 
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  background: var(--main-soft);
-  color: var(--main-color);
-  font-size: 12.5px;
+.hero-kicker {
+  display: inline-block;
+  font-family: var(--mono-font);
+  font-size: 11.5px;
   font-weight: 600;
-  margin-bottom: 18px;
-  border: 1px solid rgba(37, 99, 235, 0.18);
-}
-
-.hero-badge-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--main-color);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--main-color);
+  margin-bottom: 8px;
 }
 
 .hero-title {
-  font-size: clamp(28px, 4.4vw, 44px);
+  font-size: clamp(26px, 3.2vw, 36px);
   font-weight: 800;
   letter-spacing: -0.03em;
-  line-height: 1.15;
+  line-height: 1.12;
   color: var(--ink-primary);
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .hero-subtitle {
-  font-size: 16.5px;
+  font-size: 15px;
   color: var(--ink-secondary);
-  max-width: 600px;
-  margin: 0 auto 28px;
-  line-height: 1.6;
+  max-width: 500px;
+  line-height: 1.55;
 }
 
-/* Hero Instant Search Box */
+/* Masthead Search & Quick Filter Shortcuts */
+.hero-search-col {
+  min-width: 0;
+}
+
 .hero-search-box {
   position: relative;
-  max-width: 620px;
-  margin: 0 auto 22px;
+  width: 100%;
 }
 
 .hero-search-form {
   display: flex;
   align-items: center;
   background: var(--bg-surface);
-  border: 1.5px solid var(--border-strong);
-  border-radius: 14px;
-  padding: 6px 6px 6px 16px;
-  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 4px 4px 4px 13px;
+  box-shadow: var(--shadow-xs);
   transition: border-color var(--transition), box-shadow var(--transition);
 }
 
 .hero-search-form:focus-within {
-  border-color: var(--main-color);
-  box-shadow: 0 0 0 4px var(--main-ring), var(--shadow-md);
+  border-color: var(--ink-primary);
+  box-shadow: 0 0 0 3px var(--main-ring);
 }
 
 .hero-search-icon {
   color: var(--ink-muted);
   flex-shrink: 0;
-  margin-right: 10px;
+  margin-right: 9px;
 }
 
 .hero-search-input {
@@ -631,7 +626,7 @@ body:not(.is-home) #hero-wrapper {
   border: 0;
   outline: 0;
   background: transparent;
-  font-size: 15.5px;
+  font-size: 14.5px;
   color: var(--ink-primary);
   padding: 8px 4px;
 }
@@ -661,39 +656,40 @@ body:not(.is-home) #hero-wrapper {
 }
 
 .hero-search-submit {
-  height: 42px;
-  padding: 0 20px;
+  height: 38px;
+  padding: 0 16px;
   border: 0;
-  border-radius: 10px;
-  background: var(--main-color);
-  color: #FFFFFF;
+  border-radius: 7px;
+  background: var(--ink-primary);
+  color: var(--bg-surface);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 13.5px;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color var(--transition), transform var(--transition);
+  transition: background-color var(--transition);
 }
 
 .hero-search-submit:hover {
-  background: var(--main-hover);
+  background: var(--main-color);
+  color: #FFFFFF;
 }
 
 /* Live Autocomplete Dropdown */
 .hero-search-results {
   display: none;
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100% + 6px);
   left: 0;
   right: 0;
   background: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
   text-align: left;
-  max-height: 360px;
+  max-height: 340px;
   overflow-y: auto;
   z-index: 600;
-  padding: 8px;
+  padding: 6px;
 }
 
 .hero-search-results.open {
@@ -705,8 +701,8 @@ body:not(.is-home) #hero-wrapper {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  padding: 9px 11px;
+  border-radius: 7px;
   color: var(--ink-primary);
 }
 
@@ -722,44 +718,55 @@ body:not(.is-home) #hero-wrapper {
 }
 
 .live-result-cat {
-  font-size: 11.5px;
-  font-weight: 600;
-  padding: 3px 9px;
-  border-radius: var(--radius-pill);
-  background: var(--main-soft);
-  color: var(--main-color);
+  font-family: var(--mono-font);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
   white-space: nowrap;
 }
 
 .live-result-empty {
-  padding: 18px;
+  padding: 16px;
   text-align: center;
-  font-size: 14px;
+  font-size: 13.5px;
   color: var(--ink-muted);
 }
 
-/* Trust Strip */
-.hero-trust-strip {
+/* Quick Filter Shortcut Row */
+.hero-quick-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 10px 22px;
-  font-size: 13px;
-  color: var(--ink-muted);
-  font-weight: 500;
-}
-
-.hero-trust-item {
-  display: inline-flex;
-  align-items: center;
   gap: 6px;
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
 }
 
-.hero-trust-item svg {
-  width: 15px;
-  height: 15px;
-  color: var(--success-color);
+.hero-quick-label {
+  font-family: var(--mono-font);
+  font-size: 11.5px;
+  margin-right: 2px;
+}
+
+.hero-quick-chip {
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition), background-color var(--transition);
+}
+
+.hero-quick-chip:hover {
+  border-color: var(--ink-primary);
+  color: var(--ink-primary);
 }
 
 /* ==========================================================================
@@ -847,17 +854,17 @@ body.has-sticky-sidebar #sidebar-wrapper {
 .cat-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 36px;
-  padding: 0 14px;
-  border-radius: var(--radius-pill);
+  gap: 5px;
+  height: 33px;
+  padding: 0 12px;
+  border-radius: 7px;
   border: 1px solid var(--border-color);
   background: var(--bg-surface);
   color: var(--ink-secondary);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: border-color var(--transition), color var(--transition), background-color var(--transition);
 }
 
 .cat-pill:hover {
@@ -866,15 +873,15 @@ body.has-sticky-sidebar #sidebar-wrapper {
 }
 
 .cat-pill.is-active {
-  background: var(--main-color);
-  border-color: var(--main-color);
-  color: #FFFFFF;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--bg-surface);
 }
 
 .cat-pill-count {
-  font-size: 11.5px;
-  opacity: 0.78;
+  font-family: var(--mono-font);
+  font-size: 11px;
+  opacity: 0.72;
 }
 
 .directory-meta-controls {
@@ -884,7 +891,8 @@ body.has-sticky-sidebar #sidebar-wrapper {
 }
 
 .tool-count-label {
-  font-size: 13px;
+  font-family: var(--mono-font);
+  font-size: 12px;
   color: var(--ink-muted);
   font-weight: 500;
 }
@@ -893,15 +901,15 @@ body.has-sticky-sidebar #sidebar-wrapper {
   display: inline-flex;
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  padding: 3px;
+  border-radius: 7px;
+  padding: 2px;
 }
 
 .view-btn {
-  width: 30px;
-  height: 28px;
+  width: 28px;
+  height: 27px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 5px;
   background: transparent;
   color: var(--ink-muted);
   display: inline-flex;
@@ -922,15 +930,15 @@ body.has-sticky-sidebar #sidebar-wrapper {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
-  padding: 16px 20px;
-  margin-bottom: 22px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
 }
 
 .query-banner-title {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--ink-primary);
 }
@@ -940,22 +948,23 @@ body.has-sticky-sidebar #sidebar-wrapper {
 }
 
 .query-reset-link {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--main-color);
 }
 
 /* ==========================================================================
-   8. TOOL CARDS GRID (INDEX / HOMEPAGE / ARCHIVE)
+   8. TOOL CARDS GRID (TACTILE SWISS DIRECTORY)
    ========================================================================== */
 .index-post-wrap {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: 14px;
 }
 
 .index-post-wrap.is-list-view {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .tool-card {
@@ -964,39 +973,38 @@ body.has-sticky-sidebar #sidebar-wrapper {
   flex-direction: column;
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: 20px;
+  border-radius: var(--radius-md);
+  padding: 16px 17px;
   box-shadow: var(--shadow-xs);
-  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
 }
 
 .tool-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--main-color);
-  box-shadow: var(--shadow-md);
+  border-color: var(--ink-primary);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
 }
 
 .tool-card.is-hidden-by-filter {
   display: none;
 }
 
-.tool-card-top {
+.tool-card-head {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
   gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .tool-icon-link {
   display: block;
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
   overflow: hidden;
   flex-shrink: 0;
-  background: var(--main-soft);
-  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  border: 1px solid rgba(24, 24, 27, 0.06);
 }
 
 .tool-icon-img {
@@ -1011,78 +1019,25 @@ body.has-sticky-sidebar #sidebar-wrapper {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--title-font);
-  font-weight: 800;
-  font-size: 18px;
-  color: var(--main-color);
-  background: var(--main-soft);
+  font-family: var(--mono-font);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink-primary);
   letter-spacing: -0.02em;
 }
 
-.tool-card-badges {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.tool-cat-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  background: var(--bg-subtle);
-  color: var(--ink-secondary);
-  font-size: 11.5px;
-  font-weight: 600;
-  max-width: 140px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.tool-cat-badge:hover {
-  background: var(--main-soft);
-  color: var(--main-color);
-}
-
-.tool-save-btn {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--ink-muted);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all var(--transition);
-}
-
-.tool-save-btn:hover {
-  background: var(--bg-subtle);
-  color: var(--ink-primary);
-}
-
-.tool-save-btn.is-saved {
-  color: #F59E0B;
-  background: rgba(245, 158, 11, 0.12);
-}
-
-.tool-save-btn svg {
-  width: 16px;
-  height: 16px;
-}
-
-.tool-card-body {
+.tool-card-heading {
   flex: 1;
+  min-width: 0;
+  padding-right: 4px;
 }
 
 .tool-card .entry-title {
-  font-size: 17px;
+  font-size: 15.5px;
   font-weight: 700;
-  line-height: 1.35;
-  margin-bottom: 8px;
+  line-height: 1.3;
+  margin-bottom: 3px;
+  letter-spacing: -0.015em;
 }
 
 .tool-card .entry-title a {
@@ -1093,79 +1048,110 @@ body.has-sticky-sidebar #sidebar-wrapper {
   color: var(--main-color);
 }
 
-.tool-card-desc {
-  font-size: 13.8px;
-  line-height: 1.55;
+.tool-cat-badge {
+  display: inline-block;
+  font-family: var(--mono-font);
+  font-size: 11px;
+  font-weight: 500;
   color: var(--ink-muted);
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tool-cat-badge:hover {
+  color: var(--main-color);
+}
+
+.tool-save-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  opacity: 0.55;
+  transition: opacity var(--transition), background-color var(--transition), color var(--transition);
+}
+
+.tool-card:hover .tool-save-btn,
+.tool-save-btn.is-saved {
+  opacity: 1;
+}
+
+.tool-save-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+}
+
+.tool-save-btn.is-saved {
+  color: var(--main-color);
+  background: var(--main-soft);
+}
+
+.tool-save-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.tool-card-body {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tool-card-desc {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-.tool-card-footer {
-  margin-top: 16px;
-  padding-top: 13px;
-  border-top: 1px solid var(--border-color);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.tool-card-arrow {
+  flex-shrink: 0;
+  color: var(--ink-muted);
+  opacity: 0.45;
+  transition: opacity var(--transition), transform var(--transition), color var(--transition);
 }
 
-.tool-open-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13.5px;
-  font-weight: 600;
+.tool-card:hover .tool-card-arrow {
+  opacity: 1;
   color: var(--main-color);
-}
-
-.tool-open-link svg {
-  width: 15px;
-  height: 15px;
-  transition: transform var(--transition);
-}
-
-.tool-card:hover .tool-open-link svg {
-  transform: translateX(4px);
-}
-
-.tool-free-tag {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--success-color);
+  transform: translate(2px, -2px);
 }
 
 /* Compact List View Variant */
 .index-post-wrap.is-list-view .tool-card {
   flex-direction: row;
   align-items: center;
-  gap: 16px;
-  padding: 15px 18px;
+  gap: 14px;
+  padding: 12px 14px;
 }
 
-.index-post-wrap.is-list-view .tool-card-top {
+.index-post-wrap.is-list-view .tool-card-head {
   margin-bottom: 0;
+  align-items: center;
+  flex: 0 1 50%;
 }
 
-.index-post-wrap.is-list-view .tool-card-badges {
-  display: none;
+.index-post-wrap.is-list-view .tool-card-body {
+  align-items: center;
 }
 
 .index-post-wrap.is-list-view .tool-card-desc {
   -webkit-line-clamp: 1;
-}
-
-.index-post-wrap.is-list-view .tool-card-footer {
-  margin-top: 0;
-  padding-top: 0;
-  border-top: 0;
-  flex-shrink: 0;
-}
-
-.index-post-wrap.is-list-view .tool-free-tag {
-  display: none;
+  font-size: 13px;
 }
 
 /* Pagination / Load More */
@@ -1435,8 +1421,8 @@ body.has-sticky-sidebar #sidebar-wrapper {
 
 .post-body pre {
   padding: 16px 18px;
-  background: #0F172A;
-  color: #E2E8F0;
+  background: #18181B;
+  color: #E4E4E7;
   border-radius: var(--radius-md);
   overflow-x: auto;
   font-family: var(--mono-font);
@@ -2132,50 +2118,85 @@ body.has-sticky-sidebar #sidebar-wrapper {
 }
 
 /* ==========================================================================
-   12. HOMEPAGE WHY-US / INFO BAND
+   12. HOMEPAGE EDITORIAL NOTE STRIP
    ========================================================================== */
 body:not(.is-home) #home-info-wrapper {
   display: none;
 }
 
 #home-info-wrapper {
-  padding: 40px 0 0;
+  padding: 36px 0 0;
 }
 
-.features-strip-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.feature-card {
+.site-note-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 24px;
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: 22px;
+  border-radius: var(--radius-md);
 }
 
-.feature-card-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: var(--main-soft);
-  color: var(--main-color);
+.site-note-copy {
+  max-width: 600px;
+}
+
+.site-note-copy h2 {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.site-note-copy p {
+  font-size: 13.8px;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.site-note-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.site-note-tip {
+  font-family: var(--mono-font);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.site-note-tip kbd {
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 11.5px;
+}
+
+.site-note-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  margin-bottom: 14px;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--ink-primary);
+  font-size: 13px;
+  font-weight: 600;
 }
 
-.feature-card h3 {
-  font-size: 16px;
-  margin-bottom: 6px;
-}
-
-.feature-card p {
-  font-size: 13.8px;
-  color: var(--ink-muted);
-  line-height: 1.55;
+.site-note-btn:hover {
+  border-color: var(--ink-primary);
+  background: var(--ink-primary);
+  color: var(--bg-surface);
 }
 
 /* ==========================================================================
@@ -2185,11 +2206,11 @@ body:not(.is-home) #home-info-wrapper {
   margin-top: auto;
   background: var(--footer-bg);
   color: var(--footer-text);
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-top: 1px solid var(--border-color);
 }
 
 .primary-footer {
-  padding: 42px 0 32px;
+  padding: 36px 0 28px;
 }
 
 .footer-top-grid {
@@ -2203,27 +2224,27 @@ body:not(.is-home) #home-info-wrapper {
 .footer-about-box {
   display: flex;
   align-items: center;
-  gap: 18px;
-  max-width: 560px;
+  gap: 15px;
+  max-width: 540px;
 }
 
 .footer-logo img {
-  max-height: 34px;
+  max-height: 32px;
   width: auto;
 }
 
 .footer-about-title {
   font-family: var(--title-font);
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 700;
   color: var(--footer-heading);
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
 .footer-about-desc {
-  font-size: 13.8px;
+  font-size: 13.5px;
   color: var(--footer-text);
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 .footer-social-list {
@@ -2234,28 +2255,28 @@ body:not(.is-home) #home-info-wrapper {
 }
 
 .footer-social-list a {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
   color: var(--footer-heading);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 15px;
+  font-size: 14.5px;
 }
 
 .footer-social-list a:hover {
-  background: var(--main-color);
-  border-color: var(--main-color);
-  color: #FFFFFF;
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--bg-surface);
 }
 
 .footerbar {
   background: var(--footerbar-bg);
-  padding: 18px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 15px 0;
+  border-top: 1px solid var(--border-color);
 }
 
 .footerbar-inner {
@@ -2264,7 +2285,7 @@ body:not(.is-home) #home-info-wrapper {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  font-size: 13.5px;
+  font-size: 13px;
 }
 
 .footer-copyright a {
@@ -2281,7 +2302,7 @@ body:not(.is-home) #home-info-wrapper {
 
 .footer-menu a {
   color: var(--footer-text);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 500;
 }
 
@@ -2530,9 +2551,9 @@ body:not(.is-home) #home-info-wrapper {
   left: 50%;
   transform: translateX(-50%) translateY(16px);
   padding: 10px 18px;
-  border-radius: var(--radius-pill);
-  background: #0F172A;
-  color: #FFFFFF;
+  border-radius: var(--radius-sm);
+  background: #18181B;
+  color: #F4F4F5;
   font-size: 13.5px;
   font-weight: 600;
   box-shadow: var(--shadow-lg);
@@ -2543,8 +2564,8 @@ body:not(.is-home) #home-info-wrapper {
 }
 
 html.is-dark #tf-toast {
-  background: #F8FAFC;
-  color: #0F172A;
+  background: #F4F4F5;
+  color: #18181B;
 }
 
 #tf-toast.is-visible {
@@ -2566,12 +2587,13 @@ html.is-dark #tf-toast {
   body.has-sticky-sidebar #sidebar-wrapper {
     position: static;
   }
-  .features-strip-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 860px) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
   .header-nav-wrap {
     display: none;
   }
@@ -2594,28 +2616,32 @@ html.is-dark #tf-toast {
     padding: 0 15px;
   }
   #hero-wrapper {
-    padding: 36px 0 28px;
+    padding: 26px 0 22px;
   }
   .hero-search-form {
-    padding: 5px 5px 5px 12px;
+    padding: 4px 4px 4px 11px;
   }
   .hero-search-submit {
-    padding: 0 14px;
-    height: 38px;
+    padding: 0 13px;
+    height: 36px;
   }
   .index-post-wrap,
   .index-post-wrap.is-list-view,
   .related-tools-grid,
-  .features-strip-grid,
   .post-nav,
   .tf-grid-2,
   .tf-grid-3 {
     grid-template-columns: minmax(0, 1fr);
   }
+  .index-post-wrap.is-list-view .tool-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
   .tool-page-header,
   .tool-workspace-card,
-  .tf-comments-card {
-    padding: 18px;
+  .tf-comments-card,
+  .site-note-bar {
+    padding: 16px;
   }
   .directory-toolbar {
     align-items: stretch;
@@ -2630,13 +2656,13 @@ html.is-dark #tf-toast {
 <b:template-skin><![CDATA[
 /* Blogger Layout Editor Clean Workspace Styles */
 body#layout {
-  background: #F1F5F9;
+  background: #F4F2ED;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   padding: 78px 10px 24px;
   margin: 0;
 }
 body#layout:before {
-  content: 'ToolForge — Online Tools Blogger Template (v2.0)';
+  content: 'ToolForge — Online Tools Blogger Template (v2.1)';
   position: absolute;
   top: 0;
   left: 10px;
@@ -2646,9 +2672,9 @@ body#layout:before {
   text-align: center;
   font-size: 18px;
   font-weight: 700;
-  color: #0F172A;
+  color: #18181B;
   background: #FFFFFF;
-  border-bottom: 2px solid #2563EB;
+  border-bottom: 2px solid #D9480F;
   border-radius: 0 0 10px 10px;
 }
 body#layout .container {
@@ -2665,7 +2691,7 @@ body#layout div.section {
 body#layout .section h4 {
   font-size: 13px;
   font-weight: 700;
-  color: #0F172A;
+  color: #18181B;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   margin: 0 0 10px;
@@ -2673,19 +2699,19 @@ body#layout .section h4 {
 body#layout .section > h4:after {
   text-transform: none;
   font-weight: 400;
-  color: #64748B;
+  color: #71717A;
   font-size: 12px;
 }
 body#layout #main-logo > h4:after { content: ' — Brand Logo (Text or Image)'; }
 body#layout #zeniflix-pro-main-nav > h4:after { content: ' — Top Categories (Prefix _ for dropdowns)'; }
-body#layout #hero-section > h4:after { content: ' — Homepage Hero Headline & Subtitle'; }
+body#layout #hero-section > h4:after { content: ' — Homepage Directory Heading & Subtitle'; }
 body#layout #header-ads > h4:after { content: ' — Responsive Leaderboard Ad Slot'; }
 body#layout #main > h4:after { content: ' — Main Tools Directory & Single Tool Canvas'; }
 body#layout #tool-before-ad > h4:after { content: ' — Ad Above Tool Workspace (Post Page)'; }
 body#layout #tool-after-ad > h4:after { content: ' — Ad Below Tool Workspace (Post Page)'; }
 body#layout #zeniflix-pro-related-posts > h4:after { content: ' — Related Tools Count Setting'; }
 body#layout #sidebar > h4:after { content: ' — Shown on Tool Post Pages'; }
-body#layout #home-info-section > h4:after { content: ' — Homepage Feature Cards / SEO Box'; }
+body#layout #home-info-section > h4:after { content: ' — Homepage Editorial Note / SEO Box'; }
 body#layout #zeniflix-pro-about-section > h4:after { content: ' — Footer Brand Info & Social Links'; }
 body#layout #footer-menu > h4:after { content: ' — Legal & Utility Links'; }
 body#layout .header-inner {
@@ -2696,8 +2722,7 @@ body#layout .header-inner {
 body#layout .header-brand-wrap { width: 32%; }
 body#layout .header-nav-wrap { width: 68%; display: block; }
 body#layout .header-actions,
-body#layout .hero-search-box,
-body#layout .hero-trust-strip,
+body#layout .hero-search-col,
 body#layout #hidden-widgets,
 body#layout .tf-backdrop,
 body#layout .cmd-modal,
@@ -2736,7 +2761,7 @@ body#layout #footer-menu { width: 100%; }
       <title><data:view.title.escaped/></title>
       <link href='https://fonts.googleapis.com' rel='preconnect'/>
       <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
-      <link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap' rel='stylesheet'/>
+      <link href='https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap' rel='stylesheet'/>
       <link href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css' rel='stylesheet'/>
       <b:tag cond='data:blog.languageDirection == &quot;rtl&quot;' href='https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&amp;display=swap' name='link' rel='stylesheet'/>
       <link expr:href='data:blog.blogspotFaviconUrl' rel='icon' type='image/x-icon'/>
@@ -2974,9 +2999,9 @@ body#layout #footer-menu { width: 100%; }
 
         <div class='header-actions'>
           <button aria-label='Search Tools' class='cmd-search-btn' id='open-cmd-search' type='button'>
-            <svg fill='none' height='16' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' width='16'><circle cx='11' cy='11' r='8'/><line x1='21' x2='16.65' y1='21' y2='16.65'/></svg>
-            <span class='cmd-search-text'>Search tools...</span>
-            <kbd class='cmd-kbd'>Ctrl K</kbd>
+            <svg fill='none' height='15' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' width='15'><circle cx='11' cy='11' r='8'/><line x1='21' x2='16.65' y1='21' y2='16.65'/></svg>
+            <span class='cmd-search-text'>Quick find...</span>
+            <kbd class='cmd-kbd'>/</kbd>
           </button>
 
           <button aria-label='Saved Tools' class='icon-btn' id='open-bookmarks-drawer' title='Saved Tools' type='button'>
@@ -2995,16 +3020,16 @@ body#layout #footer-menu { width: 100%; }
     </div>
   </header>
 
-  <!-- ==================== HOMEPAGE HERO TOOL FINDER ==================== -->
+  <!-- ==================== HOMEPAGE DIRECTORY MASTHEAD ==================== -->
   <section id='hero-wrapper'>
     <div class='container'>
       <div class='hero-inner'>
         <b:section class='hero-section' cond='data:view.isHomepage or data:view.isLayoutMode' id='hero-section' maxwidgets='1' name='Hero Banner Text' showaddelement='yes'>
-          <b:widget id='HTML102' locked='false' title='Hero Headline' type='HTML' version='2' visible='true'>
+          <b:widget id='HTML102' locked='false' title='Directory Heading' type='HTML' version='2' visible='true'>
             <b:widget-settings>
-              <b:widget-setting name='content'><![CDATA[<div class="hero-badge"><span class="hero-badge-dot"></span>100% Free &amp; Browser-Based Utility Suite</div>
-<h1 class="hero-title">Smart Online Tools Built for Speed</h1>
-<p class="hero-subtitle">Fast, lightweight web utilities for text, images, SEO, coding, and daily calculations. No sign-up, no paywalls — everything runs right in your browser.</p>]]></b:widget-setting>
+              <b:widget-setting name='content'><![CDATA[<span class="hero-kicker">Web Utility Directory</span>
+<h1 class="hero-title">Everyday tools, zero clutter.</h1>
+<p class="hero-subtitle">Pick a utility below or filter by keyword. Everything runs directly in your browser with no sign-up required.</p>]]></b:widget-setting>
             </b:widget-settings>
             <b:includable id='main'>
               <b:include name='html-content'/>
@@ -3013,23 +3038,26 @@ body#layout #footer-menu { width: 100%; }
         </b:section>
 
         <b:if cond='data:view.isHomepage'>
-          <div class='hero-search-box'>
-            <form class='hero-search-form' expr:action='data:blog.searchUrl' id='hero-search-form' role='search'>
-              <svg class='hero-search-icon' fill='none' height='20' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' width='20'><circle cx='11' cy='11' r='8'/><line x1='21' x2='16.65' y1='21' y2='16.65'/></svg>
-              <input autocomplete='off' class='hero-search-input' id='hero-tool-search' name='q' placeholder='Search tools (e.g., Word Counter, JSON Formatter, QR Code)...' type='search'/>
-              <button aria-label='Clear Search' class='hero-search-clear' id='hero-search-clear' type='button'>
-                <svg fill='none' height='16' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' width='16'><line x1='18' x2='6' y1='6' y2='18'/><line x1='6' x2='18' y1='6' y2='18'/></svg>
-              </button>
-              <button class='hero-search-submit' type='submit'>Search</button>
-            </form>
-            <div class='hero-search-results' id='hero-search-results'/>
-          </div>
-
-          <div class='hero-trust-strip'>
-            <span class='hero-trust-item'><svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.4' viewBox='0 0 24 24'><polyline points='20 6 9 17 4 12'/></svg>Free Forever</span>
-            <span class='hero-trust-item'><svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.4' viewBox='0 0 24 24'><polyline points='20 6 9 17 4 12'/></svg>No Account Needed</span>
-            <span class='hero-trust-item'><svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.4' viewBox='0 0 24 24'><polyline points='20 6 9 17 4 12'/></svg>Privacy Friendly</span>
-            <span class='hero-trust-item'><svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.4' viewBox='0 0 24 24'><polyline points='20 6 9 17 4 12'/></svg>Mobile Ready</span>
+          <div class='hero-search-col'>
+            <div class='hero-search-box'>
+              <form class='hero-search-form' expr:action='data:blog.searchUrl' id='hero-search-form' role='search'>
+                <svg class='hero-search-icon' fill='none' height='18' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' width='18'><circle cx='11' cy='11' r='8'/><line x1='21' x2='16.65' y1='21' y2='16.65'/></svg>
+                <input autocomplete='off' class='hero-search-input' id='hero-tool-search' name='q' placeholder='Filter tools (word counter, json, image, seo)...' type='search'/>
+                <button aria-label='Clear Search' class='hero-search-clear' id='hero-search-clear' type='button'>
+                  <svg fill='none' height='15' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' width='15'><line x1='18' x2='6' y1='6' y2='18'/><line x1='6' x2='18' y1='6' y2='18'/></svg>
+                </button>
+                <button class='hero-search-submit' type='submit'>Find</button>
+              </form>
+              <div class='hero-search-results' id='hero-search-results'/>
+            </div>
+            <div class='hero-quick-row'>
+              <span class='hero-quick-label'>Try:</span>
+              <button class='hero-quick-chip' data-quick-query='JSON' type='button'>JSON</button>
+              <button class='hero-quick-chip' data-quick-query='Text' type='button'>Text</button>
+              <button class='hero-quick-chip' data-quick-query='Image' type='button'>Image</button>
+              <button class='hero-quick-chip' data-quick-query='SEO' type='button'>SEO</button>
+              <button class='hero-quick-chip' data-quick-query='Calculator' type='button'>Calculator</button>
+            </div>
           </div>
         </b:if>
       </div>
@@ -3149,7 +3177,7 @@ body#layout #footer-menu { width: 100%; }
 
               <!-- Tool Card Markup (Homepage / Category / Search) -->
               <b:includable id='indexPost' var='post'>
-                <div class='tool-card-top'>
+                <div class='tool-card-head'>
                   <a class='tool-icon-link' expr:aria-label='data:post.title.escaped' expr:href='data:post.url.canonical'>
                     <b:if cond='data:post.featuredImage'>
                       <img class='tool-icon-img' expr:alt='data:post.title.escaped' expr:src='resizeImage(data:post.featuredImage, 128, &quot;1:1&quot;)' loading='lazy'/>
@@ -3157,29 +3185,25 @@ body#layout #footer-menu { width: 100%; }
                       <span class='tool-icon-fallback' expr:data-fallback-title='data:post.title.escaped'/>
                     </b:if>
                   </a>
-                  <div class='tool-card-badges'>
+                  <div class='tool-card-heading'>
+                    <h2 class='entry-title'>
+                      <a expr:href='data:post.url.canonical' rel='bookmark'><b:eval expr='data:post.title ? data:post.title : data:messages.noTitle'/></a>
+                    </h2>
                     <b:if cond='data:post.labels'>
                       <a class='tool-cat-badge' expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a>
                     <b:else/>
                       <span class='tool-cat-badge'>Utility</span>
                     </b:if>
-                    <button aria-label='Save Tool' class='tool-save-btn' expr:data-cat='data:post.labels ? data:post.labels.first.name : &quot;Utility&quot;' expr:data-title='data:post.title.escaped' expr:data-url='data:post.url.canonical' title='Bookmark Tool' type='button'>
-                      <svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'><path d='M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z'/></svg>
-                    </button>
                   </div>
+                  <button aria-label='Save Tool' class='tool-save-btn' expr:data-cat='data:post.labels ? data:post.labels.first.name : &quot;Utility&quot;' expr:data-title='data:post.title.escaped' expr:data-url='data:post.url.canonical' title='Bookmark Tool' type='button'>
+                    <svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'><path d='M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z'/></svg>
+                  </button>
                 </div>
                 <div class='tool-card-body'>
-                  <h2 class='entry-title'>
-                    <a expr:href='data:post.url.canonical' rel='bookmark'><b:eval expr='data:post.title ? data:post.title : data:messages.noTitle'/></a>
-                  </h2>
-                  <p class='tool-card-desc'><b:eval expr='data:post.snippets.long snippet { length: 115 }'/></p>
-                </div>
-                <div class='tool-card-footer'>
-                  <a class='tool-open-link' expr:href='data:post.url.canonical'>
-                    <span>Open Tool</span>
-                    <svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' viewBox='0 0 24 24'><line x1='5' x2='19' y1='12' y2='12'/><polyline points='12 5 19 12 12 19'/></svg>
+                  <p class='tool-card-desc'><b:eval expr='data:post.snippets.long snippet { length: 110 }'/></p>
+                  <a aria-hidden='true' class='tool-card-arrow' expr:href='data:post.url.canonical' tabindex='-1'>
+                    <svg fill='none' height='15' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' width='15'><line x1='7' x2='17' y1='17' y2='7'/><polyline points='7 7 17 7 17 17'/></svg>
                   </a>
-                  <span class='tool-free-tag'>Free</span>
                 </div>
               </b:includable>
 
@@ -3437,26 +3461,19 @@ body#layout #footer-menu { width: 100%; }
             </b:widget>
           </b:section>
 
-          <!-- Homepage Feature Highlights / SEO Info Section -->
+          <!-- Homepage Editorial Note Band -->
           <div id='home-info-wrapper'>
             <b:section class='home-info-section' cond='data:view.isHomepage or data:view.isLayoutMode' id='home-info-section' maxwidgets='2' name='Homepage Info Section' showaddelement='yes'>
-              <b:widget id='HTML103' locked='false' title='Why Use Our Tools' type='HTML' version='2' visible='true'>
+              <b:widget id='HTML103' locked='false' title='Toolbox Note' type='HTML' version='2' visible='true'>
                 <b:widget-settings>
-                  <b:widget-setting name='content'><![CDATA[<div class="features-strip-grid">
-  <div class="feature-card">
-    <div class="feature-card-icon"><i class="fa-solid fa-bolt"></i></div>
-    <h3>Instant Client-Side Speed</h3>
-    <p>Most utilities run directly inside your browser without waiting for slow server uploads or page reloads.</p>
+                  <b:widget-setting name='content'><![CDATA[<div class="site-note-bar">
+  <div class="site-note-copy">
+    <h2>Built as a practical daily toolbox</h2>
+    <p>Every utility here is kept small, fast, and focused on one job. Your text, code, and files are processed right inside your browser whenever possible.</p>
   </div>
-  <div class="feature-card">
-    <div class="feature-card-icon"><i class="fa-solid fa-shield-halved"></i></div>
-    <h3>Private by Design</h3>
-    <p>Your text, code, and files stay on your device. No account registration, tracking walls, or hidden limits.</p>
-  </div>
-  <div class="feature-card">
-    <div class="feature-card-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
-    <h3>Works Everywhere</h3>
-    <p>Clean, responsive interface engineered for desktop workflows, tablets, and quick mobile tasks on the go.</p>
+  <div class="site-note-actions">
+    <span class="site-note-tip">Press <kbd>/</kbd> or <kbd>Ctrl+K</kbd> to jump</span>
+    <a class="site-note-btn" href="/p/contact.html">Suggest a tool &#8594;</a>
   </div>
 </div>]]></b:widget-setting>
                 </b:widget-settings>
@@ -3734,12 +3751,12 @@ body#layout #footer-menu { width: 100%; }
     var scope = root || document;
     var nodes = scope.querySelectorAll('[data-fallback-title]');
     var palettes = [
-      ['#2563EB', 'rgba(37,99,235,0.12)'],
-      ['#0D9488', 'rgba(13,148,136,0.12)'],
-      ['#7C3AED', 'rgba(124,58,237,0.12)'],
-      ['#D97706', 'rgba(217,119,6,0.12)'],
-      ['#E11D48', 'rgba(225,29,72,0.12)'],
-      ['#0284C7', 'rgba(2,132,199,0.12)']
+      ['#C2410C', 'rgba(194,65,12,0.10)'],
+      ['#15803D', 'rgba(21,128,61,0.10)'],
+      ['#1D4ED8', 'rgba(29,78,216,0.10)'],
+      ['#B45309', 'rgba(180,83,9,0.10)'],
+      ['#6D28D9', 'rgba(109,40,217,0.10)'],
+      ['#0F766E', 'rgba(15,118,110,0.10)']
     ];
     nodes.forEach(function (el) {
       if (el.dataset.hydrated) return;
@@ -3972,11 +3989,23 @@ body#layout #footer-menu { width: 100%; }
   });
 
   document.addEventListener('keydown', function (e) {
+    var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    var isEditing = tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable);
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       openOverlay(cmdModal);
       loadToolsFeedIndex();
       if (cmdInput) setTimeout(function () { cmdInput.focus(); }, 50);
+    } else if (e.key === '/' && !isEditing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      var homeSearch = document.getElementById('hero-tool-search');
+      if (homeSearch && homeSearch.offsetParent !== null) {
+        homeSearch.focus();
+      } else {
+        openOverlay(cmdModal);
+        loadToolsFeedIndex();
+        if (cmdInput) setTimeout(function () { cmdInput.focus(); }, 50);
+      }
     } else if (e.key === 'Escape') {
       closeAllOverlays();
     }
@@ -4183,6 +4212,16 @@ body#layout #footer-menu { width: 100%; }
       if (heroDropdown && !e.target.closest('.hero-search-box')) {
         heroDropdown.classList.remove('open');
       }
+    });
+    document.querySelectorAll('.hero-quick-chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var term = chip.getAttribute('data-quick-query') || '';
+        heroInput.value = term;
+        activeQuery = term;
+        if (heroClear) heroClear.classList.toggle('visible', term.length > 0);
+        applyToolFilters();
+        heroInput.focus();
+      });
     });
   }
 
