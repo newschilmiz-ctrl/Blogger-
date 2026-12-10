@@ -1250,25 +1250,22 @@ body.has-sticky-sidebar #sidebar-wrapper {
 }
 
 /* ==========================================================================
-   9. SINGLE TOOL WORKSPACE PAGE (POST / PAGE)
+   9. SINGLE TOOL WORKSPACE PAGE (FLAT EDITORIAL LAYOUT — NO CARD-ON-CARD)
    ========================================================================== */
 .tool-page-header {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: 24px 26px;
-  margin-bottom: 20px;
-  box-shadow: var(--shadow-xs);
+  padding: 2px 0 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--border-color);
 }
 
 #breadcrumb {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
+  gap: 7px;
+  font-size: 12.5px;
   color: var(--ink-muted);
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 #breadcrumb a {
@@ -1287,9 +1284,9 @@ body.has-sticky-sidebar #sidebar-wrapper {
 .tool-header-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px 20px;
 }
 
 .tool-header-info {
@@ -1302,28 +1299,28 @@ body.has-sticky-sidebar #sidebar-wrapper {
   font-weight: 800;
   letter-spacing: -0.025em;
   color: var(--ink-primary);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .tool-meta-line {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  font-size: 13px;
+  gap: 10px;
+  font-size: 12.5px;
   color: var(--ink-muted);
 }
 
 .tool-meta-pill {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 10px;
-  border-radius: var(--radius-pill);
-  background: var(--main-soft);
-  color: var(--main-color);
-  font-weight: 600;
-  font-size: 12px;
+  font-family: var(--mono-font);
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-weight: 500;
+  font-size: 11.5px;
 }
 
 .tool-header-actions {
@@ -1333,45 +1330,53 @@ body.has-sticky-sidebar #sidebar-wrapper {
   gap: 8px;
 }
 
-.tool-action-btn {
+.tool-action-btn,
+.tool-action-btn.tool-save-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  height: 36px;
+  width: auto;
+  height: 34px;
   padding: 0 12px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-color);
-  background: var(--bg-subtle);
+  background: var(--bg-surface);
   color: var(--ink-secondary);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: all var(--transition);
+  opacity: 1;
+  transition: border-color var(--transition), color var(--transition), background-color var(--transition);
 }
 
-.tool-action-btn:hover {
-  border-color: var(--border-strong);
+.tool-action-btn:hover,
+.tool-action-btn.tool-save-btn:hover {
+  border-color: var(--ink-primary);
   color: var(--ink-primary);
+  background: var(--bg-surface);
 }
 
-.tool-action-btn.is-active {
+.tool-action-btn.is-active,
+.tool-action-btn.tool-save-btn.is-saved {
   background: var(--main-soft);
   border-color: var(--main-color);
   color: var(--main-color);
 }
 
 .tool-action-btn svg {
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
 }
 
-/* Main Tool Workspace Container */
+/* Main Tool Workspace Wrapper (Flat — only .tf-tool creates the single workbench panel) */
 .tool-workspace-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: 26px;
-  box-shadow: var(--shadow-xs);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
 }
 
 .post-body {
@@ -1445,74 +1450,92 @@ body.has-sticky-sidebar #sidebar-wrapper {
   color: inherit;
 }
 
+.tf-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 .post-body table {
   width: 100%;
   border-collapse: collapse;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
+  border-top: 1px solid var(--border-color);
 }
 
 .post-body th, .post-body td {
-  padding: 10px 14px;
+  padding: 11px 12px;
   border-bottom: 1px solid var(--border-color);
   text-align: left;
   font-size: 14px;
 }
 
 .post-body th {
-  background: var(--bg-subtle);
   color: var(--ink-primary);
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 13px;
+  background: transparent;
 }
 
-/* FAQ Accordion Styling Inside Tool Posts */
+/* Flat Hairline FAQ Accordion Inside Tool Posts */
 .post-body details {
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 14px 18px;
-  background: var(--bg-page);
+  border: 0;
+  border-bottom: 1px solid var(--border-color);
+  border-radius: 0;
+  padding: 14px 0;
+  background: transparent;
+}
+
+.post-body details:first-of-type {
+  border-top: 1px solid var(--border-color);
 }
 
 .post-body details + details {
-  margin-top: 10px;
+  margin-top: 0;
 }
 
 .post-body summary {
   font-weight: 600;
+  font-size: 15px;
   color: var(--ink-primary);
   cursor: pointer;
   list-style: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
+}
+
+.post-body summary::-webkit-details-marker {
+  display: none;
 }
 
 .post-body summary::after {
   content: '+';
   font-size: 18px;
-  color: var(--main-color);
-  font-weight: 700;
+  color: var(--ink-muted);
+  font-weight: 500;
+  flex-shrink: 0;
 }
 
 .post-body details[open] summary::after {
   content: '−';
+  color: var(--main-color);
 }
 
 .post-body details[open] summary {
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 /* ==========================================================================
-   10. BUILT-IN TOOL UI STARTER KIT (FOR EMBEDDED HTML/JS TOOLS IN POSTS)
-   Use .tf-tool, .tf-input, .tf-btn, .tf-output etc. in any Blogger post!
+   10. BUILT-IN TOOL UI STARTER KIT (SINGLE FLAT WORKBENCH SURFACE)
    ========================================================================== */
 .tf-tool {
-  background: var(--bg-page);
+  background: var(--bg-surface);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  padding: 20px;
-  margin-bottom: 24px;
+  padding: 22px;
+  margin-bottom: 32px;
+  box-shadow: var(--shadow-xs);
 }
 
 .tf-grid-2 {
@@ -1543,10 +1566,12 @@ body.has-sticky-sidebar #sidebar-wrapper {
 .tf-textarea,
 .tf-select {
   width: 100%;
-  padding: 10px 14px;
+  min-width: 0;
+  height: 40px;
+  padding: 8px 12px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
-  background: var(--bg-surface);
+  background: var(--bg-page);
   color: var(--ink-primary);
   font-size: 14.5px;
   outline: none;
@@ -1554,6 +1579,7 @@ body.has-sticky-sidebar #sidebar-wrapper {
 }
 
 .tf-textarea {
+  height: auto;
   min-height: 140px;
   resize: vertical;
   line-height: 1.55;
@@ -1562,7 +1588,8 @@ body.has-sticky-sidebar #sidebar-wrapper {
 .tf-input:focus,
 .tf-textarea:focus,
 .tf-select:focus {
-  border-color: var(--main-color);
+  border-color: var(--ink-primary);
+  background: var(--bg-surface);
   box-shadow: 0 0 0 3px var(--main-ring);
 }
 
@@ -2637,11 +2664,21 @@ html.is-dark #tf-toast {
     flex-direction: column;
     align-items: stretch;
   }
-  .tool-page-header,
-  .tool-workspace-card,
+  .tool-page-header {
+    padding: 2px 0 16px;
+  }
+  .tool-workspace-card {
+    padding: 0;
+  }
+  .tf-tool,
   .tf-comments-card,
   .site-note-bar {
     padding: 16px;
+  }
+  .tf-input,
+  .tf-textarea,
+  .tf-select {
+    font-size: 16px;
   }
   .directory-toolbar {
     align-items: stretch;
