@@ -13,421 +13,487 @@ COPY EVERYTHING BELOW THIS LINE INTO BLOGGER POST -> HTML VIEW
 
 <div class="tf-tool" id="tf-dop-app">
   <style>
-    #tf-dop-app {
-      padding: 20px 22px;
-    }
-    .dop-bar {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px 12px;
-      padding-bottom: 14px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--border-color);
-    }
-    .dop-bar-label {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-muted);
-      flex-shrink: 0;
-    }
-    .dop-presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      flex: 1;
-      min-width: 0;
-    }
-    .dop-preset-btn {
-      padding: 6px 11px;
-      border-radius: 6px;
-      border: 1px solid var(--border-strong);
-      background: transparent;
-      color: var(--ink-secondary);
-      font-size: 12.5px;
-      font-weight: 600;
-      line-height: 1.25;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
-    }
-    .dop-preset-btn:hover {
-      border-color: var(--ink-primary);
-      color: var(--ink-primary);
-    }
-    .dop-preset-btn.is-active {
-      background: var(--ink-primary);
-      border-color: var(--ink-primary);
-      color: var(--bg-surface);
-    }
-
-    /* Main 2-Pane Workbench — Single hairline divider, zero nested cards */
-    .dop-split {
-      display: grid;
-      grid-template-columns: 290px minmax(0, 1fr);
-      gap: 0;
-      align-items: start;
-    }
-    .dop-stage {
-      padding-right: 24px;
-      border-right: 1px solid var(--border-color);
-      min-width: 0;
-    }
-    .dop-controls {
-      padding-left: 24px;
-      min-width: 0;
-    }
-
-    /* Upload / Preview Stage */
-    .dop-file-input {
+    /* ======================================================================
+       STAGE 1: ILOVEPDF-STYLE ZERO-CARD UPLOAD SCREEN
+       ====================================================================== */
+    .ilp-file-input {
       display: none;
     }
-    .dop-upload-area {
+
+    .ilp-landing {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      min-height: 270px;
-      padding: 24px 16px;
-      border: 1.5px dashed var(--border-strong);
-      border-radius: 8px;
-      background: var(--bg-page);
-      cursor: pointer;
-      transition: border-color 150ms ease, background 150ms ease;
+      padding: 20px 16px 46px;
+      border-radius: 14px;
+      transition: background-color 160ms ease, outline-color 160ms ease;
     }
-    .dop-upload-area:hover,
-    .dop-upload-area.is-dragover {
-      border-color: var(--main-color);
+
+    .ilp-landing.is-dragover {
       background: var(--main-soft);
+      outline: 2px dashed var(--main-color);
+      outline-offset: -4px;
     }
-    .dop-upload-icon {
-      width: 34px;
-      height: 34px;
-      color: var(--ink-muted);
-      margin-bottom: 10px;
+
+    .ilp-landing.is-hidden {
+      display: none;
     }
-    .dop-upload-cta {
+
+    .ilp-subtitle {
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      max-width: 580px;
+      margin: 0 auto 28px;
+    }
+
+    .ilp-select-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 36px;
-      padding: 0 16px;
-      border-radius: 6px;
-      background: var(--ink-primary);
-      color: var(--bg-surface);
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-    .dop-upload-hint {
-      font-size: 12px;
-      color: var(--ink-muted);
-      line-height: 1.45;
-      max-width: 210px;
+      gap: 10px;
+      min-width: 290px;
+      max-width: 100%;
+      height: 66px;
+      padding: 0 36px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--main-color);
+      color: #FFFFFF;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(229, 50, 45, 0.28);
+      transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
     }
 
-    .dop-preview-wrap {
+    .ilp-select-btn:hover {
+      background: var(--main-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(229, 50, 45, 0.34);
+    }
+
+    .ilp-select-btn:active {
+      transform: translateY(0);
+    }
+
+    .ilp-drop-note {
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .ilp-privacy-note {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      opacity: 0.85;
+    }
+
+    /* ======================================================================
+       STAGE 2: ILOVEPDF-STYLE SPLIT STUDIO (PREVIEW CANVAS + WHITE SIDEBAR)
+       ====================================================================== */
+    .ilp-editor {
       display: none;
+      grid-template-columns: minmax(0, 1fr) 370px;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ilp-editor.is-active {
+      display: grid;
+    }
+
+    /* Left Preview Canvas Pane */
+    .ilp-canvas-pane {
+      position: relative;
+      display: flex;
       flex-direction: column;
       align-items: center;
-      text-align: center;
-    }
-    .dop-preview-wrap.is-ready {
-      display: flex;
-    }
-    .dop-canvas-mat {
-      width: 100%;
-      padding: 14px;
-      border-radius: 8px;
+      justify-content: center;
+      min-height: 480px;
+      padding: 32px 24px;
       background: var(--bg-page);
+      border-right: 1px solid var(--border-color);
+    }
+
+    .ilp-canvas-pane.is-dragover {
+      background: var(--main-soft);
+    }
+
+    .ilp-photo-stage {
       display: flex;
       align-items: center;
       justify-content: center;
+      width: 100%;
     }
-    .dop-canvas-mat canvas {
+
+    .ilp-photo-stage canvas {
       max-width: 100%;
-      max-height: 300px;
+      max-height: 360px;
       width: auto;
       height: auto;
       display: block;
       background: #FFFFFF;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
-    }
-    .dop-meta-line {
-      margin-top: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-family: var(--mono-font);
-      font-size: 12px;
-      color: var(--ink-secondary);
-    }
-    .dop-meta-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #15803D;
-      display: inline-block;
-      flex-shrink: 0;
-    }
-    .dop-meta-dot.is-warn {
-      background: #D97706;
-    }
-    .dop-file-bar {
-      margin-top: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      font-size: 12.5px;
-      color: var(--ink-muted);
-    }
-    .dop-link-btn {
-      border: 0;
-      background: transparent;
-      padding: 2px 4px;
-      color: var(--main-color);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-    .dop-link-btn:hover {
-      color: var(--main-hover);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
     }
 
-    /* Controls Grid */
-    .dop-row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    .dop-row-dims {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .dop-checks {
+    .ilp-canvas-bar {
+      margin-top: 20px;
       display: flex;
+      align-items: center;
+      justify-content: center;
       flex-wrap: wrap;
-      gap: 10px 18px;
-      padding: 12px 0 16px;
-      border-top: 1px solid var(--border-color);
-      font-size: 13px;
-      color: var(--ink-secondary);
+      gap: 10px 14px;
     }
-    .dop-checks label {
+
+    .ilp-size-pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      font-family: var(--mono-font);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .ilp-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16A34A;
+      flex-shrink: 0;
+    }
+
+    .ilp-dot.is-warn {
+      background: #D97706;
+    }
+
+    .ilp-change-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 140ms ease, color 140ms ease;
+    }
+
+    .ilp-change-btn:hover {
+      border-color: var(--main-color);
+      color: var(--main-color);
+    }
+
+    /* Right Settings Sidebar (iLovePDF Clean White Panel) */
+    .ilp-sidebar {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+      min-width: 0;
+    }
+
+    .ilp-sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .ilp-sidebar-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+
+    .ilp-reset-link {
+      border: 0;
+      background: transparent;
+      padding: 4px 6px;
+      color: var(--ink-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ilp-reset-link:hover {
+      color: var(--main-color);
+    }
+
+    .ilp-sidebar-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .ilp-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ilp-preset-btn {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 140ms ease;
+    }
+
+    .ilp-preset-btn:hover {
+      border-color: var(--main-color);
+      color: var(--main-color);
+    }
+
+    .ilp-preset-btn.is-active {
+      background: var(--main-color);
+      border-color: var(--main-color);
+      color: #FFFFFF;
+    }
+
+    .ilp-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .ilp-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding-top: 4px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .ilp-checks label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       cursor: pointer;
       font-weight: 500;
-      min-height: 28px;
     }
-    .dop-checks input[type="checkbox"] {
+
+    .ilp-checks input[type="checkbox"] {
       width: 16px;
       height: 16px;
       accent-color: var(--main-color);
       cursor: pointer;
     }
-    .dop-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-    .dop-actions .tf-btn-primary {
-      height: 42px;
-      padding: 0 20px;
-    }
-    .dop-actions .tf-btn-secondary {
-      height: 42px;
-      padding: 0 16px;
-    }
-    .dop-actions button:disabled {
-      opacity: 0.48;
-      cursor: not-allowed;
+
+    .ilp-sidebar-foot {
+      padding: 16px 20px 20px;
+      border-top: 1px solid var(--border-color);
     }
 
-    /* Tablet (< 920px): Stack Preview on top, Controls cleanly below */
+    .ilp-download-btn {
+      width: 100%;
+      height: 52px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--main-color);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(229, 50, 45, 0.25);
+      transition: background-color 150ms ease, transform 150ms ease;
+    }
+
+    .ilp-download-btn:hover {
+      background: var(--main-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Tablet (< 920px): Stack Preview on top, clean White Settings Panel below */
     @media (max-width: 919px) {
-      .dop-split {
+      .ilp-editor {
         grid-template-columns: minmax(0, 1fr);
       }
-      .dop-stage {
-        padding-right: 0;
-        padding-bottom: 18px;
-        margin-bottom: 18px;
+      .ilp-canvas-pane {
+        min-height: 290px;
+        padding: 24px 16px;
         border-right: 0;
         border-bottom: 1px solid var(--border-color);
       }
-      .dop-controls {
-        padding-left: 0;
-      }
-      .dop-upload-area {
-        min-height: 170px;
-        padding: 20px 16px;
-      }
-      .dop-canvas-mat canvas {
-        max-height: 250px;
+      .ilp-photo-stage canvas {
+        max-height: 260px;
       }
     }
 
-    /* Mobile (< 600px): Single-row horizontal preset strip + spacious stacked inputs */
+    /* Mobile (< 600px): Full-width big CTA & clean 1-col inputs */
     @media (max-width: 599px) {
-      #tf-dop-app {
-        padding: 16px;
+      .ilp-landing {
+        padding: 12px 6px 34px;
       }
-      .dop-bar {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
+      .ilp-subtitle {
+        font-size: 15px;
+        margin-bottom: 22px;
       }
-      .dop-presets {
+      .ilp-select-btn {
+        width: 100%;
+        min-width: 0;
+        height: 60px;
+        font-size: 18px;
+        padding: 0 20px;
+      }
+      .ilp-presets {
         flex-wrap: nowrap;
         overflow-x: auto;
         padding-bottom: 4px;
         -webkit-overflow-scrolling: touch;
-        scrollbar-width: thin;
       }
-      .dop-row {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 10px;
-        margin-bottom: 10px;
-      }
-      .dop-row-dims {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-      .dop-actions {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .dop-actions .tf-btn {
-        width: 100%;
-        justify-content: center;
+      .ilp-sidebar-head,
+      .ilp-sidebar-body,
+      .ilp-sidebar-foot {
+        padding-left: 16px;
+        padding-right: 16px;
       }
     }
   </style>
 
-  <!-- Exam Presets Strip -->
-  <div class="dop-bar">
-    <span class="dop-bar-label">Preset</span>
-    <div class="dop-presets" id="dop-presets" role="group" aria-label="Exam photo presets">
-      <button type="button" class="dop-preset-btn is-active" data-w="276" data-h="354" data-kb="45">SSC / State PSC</button>
-      <button type="button" class="dop-preset-btn" data-w="413" data-h="531" data-kb="120">NEET UG</button>
-      <button type="button" class="dop-preset-btn" data-w="350" data-h="350" data-kb="120">UPSC</button>
-      <button type="button" class="dop-preset-btn" data-w="200" data-h="230" data-kb="45">IBPS / Bank</button>
-      <button type="button" class="dop-preset-btn" data-w="213" data-h="213" data-kb="45">PAN Card</button>
-      <button type="button" class="dop-preset-btn" data-w="600" data-h="900" data-kb="150">NEET Postcard 4&#215;6</button>
-    </div>
+  <input type="file" id="dop-file" class="ilp-file-input" accept="image/jpeg,image/png,image/webp"/>
+
+  <!-- STAGE 1: Pure iLovePDF Upload Screen (Zero cards, zero form clutter) -->
+  <div class="ilp-landing" id="dop-landing">
+    <p class="ilp-subtitle">Add your full name and Date of Photo (DOP) on a clean white strip and resize to exact 20KB&#8211;50KB for SSC, NEET, UPSC, IBPS &amp; PAN forms.</p>
+    <button type="button" class="ilp-select-btn" id="dop-select-btn">
+      <span>Select Passport Photo</span>
+    </button>
+    <div class="ilp-drop-note">or drop JPG / PNG photo here</div>
+    <div class="ilp-privacy-note">100% browser-based &#183; Your photo never leaves your device</div>
   </div>
 
-  <!-- 2-Pane Split Workbench -->
-  <div class="dop-split">
-    <!-- Pane 1: Upload / Live Photo Preview (First on Mobile & Tablet) -->
-    <div class="dop-stage" id="dop-stage">
-      <input type="file" id="dop-file" class="dop-file-input" accept="image/jpeg,image/png,image/webp"/>
-
-      <div class="dop-upload-area" id="dop-dropzone" role="button" tabindex="0" aria-label="Upload passport photo">
-        <svg class="dop-upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="2"/>
-          <circle cx="8.5" cy="8.5" r="1.5"/>
-          <path d="M21 15l-5-5L5 21"/>
-        </svg>
-        <span class="dop-upload-cta">Select Passport Photo</span>
-        <span class="dop-upload-hint">or drag &amp; drop JPG, PNG, WebP &#183; runs 100% locally in your browser</span>
+  <!-- STAGE 2: Pure iLovePDF Split Editor (Opens automatically when photo is selected) -->
+  <div class="ilp-editor" id="dop-editor">
+    <!-- Left / Top Preview Stage -->
+    <div class="ilp-canvas-pane" id="dop-canvas-pane">
+      <div class="ilp-photo-stage">
+        <canvas id="dop-canvas"></canvas>
       </div>
-
-      <div class="dop-preview-wrap" id="dop-preview-wrap">
-        <div class="dop-canvas-mat">
-          <canvas id="dop-canvas"></canvas>
-        </div>
-        <div class="dop-meta-line" id="dop-meta-line">
-          <span class="dop-meta-dot" id="dop-meta-dot"></span>
+      <div class="ilp-canvas-bar">
+        <span class="ilp-size-pill">
+          <span class="ilp-dot" id="dop-meta-dot"></span>
           <span id="dop-meta-text">0 KB &#183; 276&#215;354 px &#183; JPG</span>
-        </div>
-        <div class="dop-file-bar">
-          <span id="dop-file-name">photo.jpg</span>
-          <button type="button" class="dop-link-btn" id="dop-change-btn">Change photo</button>
-        </div>
+        </span>
+        <button type="button" class="ilp-change-btn" id="dop-change-btn">+ Change photo</button>
       </div>
     </div>
 
-    <!-- Pane 2: Controls -->
-    <div class="dop-controls">
-      <div class="dop-row">
+    <!-- Right / Bottom White Options Panel -->
+    <div class="ilp-sidebar">
+      <div class="ilp-sidebar-head">
+        <h2 class="ilp-sidebar-title">Photo Options</h2>
+        <button type="button" class="ilp-reset-link" id="dop-reset">Start over</button>
+      </div>
+
+      <div class="ilp-sidebar-body">
+        <div class="tf-field">
+          <span class="tf-label">Exam Preset</span>
+          <div class="ilp-presets" id="dop-presets" role="group" aria-label="Exam photo presets">
+            <button type="button" class="ilp-preset-btn is-active" data-w="276" data-h="354" data-kb="45">SSC / PSC</button>
+            <button type="button" class="ilp-preset-btn" data-w="413" data-h="531" data-kb="120">NEET UG</button>
+            <button type="button" class="ilp-preset-btn" data-w="350" data-h="350" data-kb="120">UPSC</button>
+            <button type="button" class="ilp-preset-btn" data-w="200" data-h="230" data-kb="45">IBPS</button>
+            <button type="button" class="ilp-preset-btn" data-w="213" data-h="213" data-kb="45">PAN Card</button>
+            <button type="button" class="ilp-preset-btn" data-w="600" data-h="900" data-kb="150">4&#215;6 Postcard</button>
+          </div>
+        </div>
+
         <div class="tf-field">
           <label class="tf-label" for="dop-name">Candidate Name</label>
           <input type="text" id="dop-name" class="tf-input" placeholder="e.g. RAHUL SHARMA" maxlength="40"/>
         </div>
-        <div class="tf-field">
-          <label class="tf-label" for="dop-date">Date of Photo (DOP)</label>
-          <input type="date" id="dop-date" class="tf-input"/>
-        </div>
-      </div>
 
-      <div class="dop-row">
-        <div class="tf-field">
-          <label class="tf-label" for="dop-date-fmt">Date Format</label>
-          <select id="dop-date-fmt" class="tf-select">
-            <option value="dmy-dash">DD-MM-YYYY (12-11-2026)</option>
-            <option value="dmy-slash">DD/MM/YYYY (12/11/2026)</option>
-            <option value="dmy-text">DD MMM YYYY (12 NOV 2026)</option>
-          </select>
+        <div class="ilp-row-2">
+          <div class="tf-field">
+            <label class="tf-label" for="dop-date">Date of Photo</label>
+            <input type="date" id="dop-date" class="tf-input"/>
+          </div>
+          <div class="tf-field">
+            <label class="tf-label" for="dop-date-fmt">Date Format</label>
+            <select id="dop-date-fmt" class="tf-select">
+              <option value="dmy-dash">DD-MM-YYYY</option>
+              <option value="dmy-slash">DD/MM/YYYY</option>
+              <option value="dmy-text">DD MMM YYYY</option>
+            </select>
+          </div>
         </div>
-        <div class="tf-field">
-          <label class="tf-label" for="dop-fit">Photo Framing</label>
-          <select id="dop-fit" class="tf-select">
-            <option value="cover">Auto Fill (Smart Crop)</option>
-            <option value="contain">Fit Entire Photo</option>
-          </select>
-        </div>
-      </div>
 
-      <div class="dop-row">
-        <div class="tf-field">
-          <label class="tf-label" for="dop-strip-size">Name Strip Height</label>
-          <select id="dop-strip-size" class="tf-select">
-            <option value="0.16">Compact (16%)</option>
-            <option value="0.20" selected="selected">Standard (20%)</option>
-            <option value="0.24">Large (24%)</option>
-          </select>
+        <div class="ilp-row-2">
+          <div class="tf-field">
+            <label class="tf-label" for="dop-fit">Photo Framing</label>
+            <select id="dop-fit" class="tf-select">
+              <option value="cover">Auto Fill Crop</option>
+              <option value="contain">Fit Whole Photo</option>
+            </select>
+          </div>
+          <div class="tf-field">
+            <label class="tf-label" for="dop-strip-size">Strip Height</label>
+            <select id="dop-strip-size" class="tf-select">
+              <option value="0.16">Compact (16%)</option>
+              <option value="0.20" selected="selected">Standard (20%)</option>
+              <option value="0.24">Large (24%)</option>
+            </select>
+          </div>
         </div>
+
+        <div class="ilp-row-2">
+          <div class="tf-field">
+            <label class="tf-label" for="dop-width">Width (px)</label>
+            <input type="number" id="dop-width" class="tf-input" value="276" min="100" max="1500"/>
+          </div>
+          <div class="tf-field">
+            <label class="tf-label" for="dop-height">Height (px)</label>
+            <input type="number" id="dop-height" class="tf-input" value="354" min="100" max="1800"/>
+          </div>
+        </div>
+
         <div class="tf-field">
-          <label class="tf-label" for="dop-kb">Target Max Size (KB)</label>
+          <label class="tf-label" for="dop-kb">Target Max File Size (KB)</label>
           <input type="number" id="dop-kb" class="tf-input" value="45" min="8" max="500"/>
         </div>
-      </div>
 
-      <div class="dop-row-dims">
-        <div class="tf-field">
-          <label class="tf-label" for="dop-width">Width (px)</label>
-          <input type="number" id="dop-width" class="tf-input" value="276" min="100" max="1500"/>
-        </div>
-        <div class="tf-field">
-          <label class="tf-label" for="dop-height">Height (px)</label>
-          <input type="number" id="dop-height" class="tf-input" value="354" min="100" max="1800"/>
+        <div class="ilp-checks">
+          <label><input type="checkbox" id="dop-upper" checked="checked"/> ALL CAPS</label>
+          <label><input type="checkbox" id="dop-prefix"/> "DOP:" prefix</label>
+          <label><input type="checkbox" id="dop-border" checked="checked"/> Border</label>
         </div>
       </div>
 
-      <div class="dop-checks">
-        <label><input type="checkbox" id="dop-upper" checked="checked"/> ALL CAPS Name</label>
-        <label><input type="checkbox" id="dop-prefix"/> Add "DOP:" prefix</label>
-        <label><input type="checkbox" id="dop-border" checked="checked"/> Thin black border</label>
-      </div>
-
-      <div class="dop-actions">
-        <button type="button" class="tf-btn tf-btn-primary" id="dop-download" disabled="disabled">Download Exam Photo (JPG)</button>
-        <button type="button" class="tf-btn tf-btn-secondary" id="dop-reset">Reset</button>
+      <div class="ilp-sidebar-foot">
+        <button type="button" class="ilp-download-btn" id="dop-download">
+          <span>Download Exam Photo</span>
+          <span aria-hidden="true">&#8594;</span>
+        </button>
       </div>
     </div>
   </div>
@@ -438,11 +504,11 @@ COPY EVERYTHING BELOW THIS LINE INTO BLOGGER POST -> HTML VIEW
   'use strict';
 
   var fileInput = document.getElementById('dop-file');
-  var stage = document.getElementById('dop-stage');
-  var dropzone = document.getElementById('dop-dropzone');
-  var previewWrap = document.getElementById('dop-preview-wrap');
+  var landing = document.getElementById('dop-landing');
+  var selectBtn = document.getElementById('dop-select-btn');
+  var editor = document.getElementById('dop-editor');
+  var canvasPane = document.getElementById('dop-canvas-pane');
   var changeBtn = document.getElementById('dop-change-btn');
-  var fileNameEl = document.getElementById('dop-file-name');
   var metaDot = document.getElementById('dop-meta-dot');
   var metaText = document.getElementById('dop-meta-text');
   var nameInput = document.getElementById('dop-name');
@@ -534,17 +600,12 @@ COPY EVERYTHING BELOW THIS LINE INTO BLOGGER POST -> HTML VIEW
     return new Blob([u8], { type: mime });
   }
 
-  function truncateName(str, max) {
-    if (!str || str.length <= max) return str;
-    return str.slice(0, max - 3) + '...';
-  }
-
   function renderPhoto() {
+    if (!loadedImg) return;
+
     var w = Math.max(100, Math.min(1500, parseInt(widthInput.value, 10) || 276));
     var h = Math.max(100, Math.min(1800, parseInt(heightInput.value, 10) || 354));
     var targetKb = Math.max(8, Math.min(500, parseInt(kbInput.value, 10) || 45));
-
-    if (!loadedImg) return;
 
     canvas.width = w;
     canvas.height = h;
@@ -644,10 +705,6 @@ COPY EVERYTHING BELOW THIS LINE INTO BLOGGER POST -> HTML VIEW
     if (latestBlobUrl) URL.revokeObjectURL(latestBlobUrl);
     latestBlobUrl = URL.createObjectURL(blob);
 
-    dropzone.style.display = 'none';
-    previewWrap.classList.add('is-ready');
-    downloadBtn.disabled = false;
-
     metaText.textContent = latestSizeKb + ' KB \u00b7 ' + w + '\u00d7' + h + ' px \u00b7 JPG';
     metaDot.classList.toggle('is-warn', latestSizeKb > targetKb);
   }
@@ -662,7 +719,8 @@ COPY EVERYTHING BELOW THIS LINE INTO BLOGGER POST -> HTML VIEW
       var img = new Image();
       img.onload = function () {
         loadedImg = img;
-        fileNameEl.textContent = truncateName(file.name, 22);
+        landing.classList.add('is-hidden');
+        editor.classList.add('is-active');
         renderPhoto();
       };
       img.src = ev.target.result;
@@ -670,38 +728,36 @@ COPY EVERYTHING BELOW THIS LINE INTO BLOGGER POST -> HTML VIEW
     reader.readAsDataURL(file);
   }
 
-  /* File Picker & Drag-and-Drop on entire Stage */
-  dropzone.addEventListener('click', function () { fileInput.click(); });
-  changeBtn.addEventListener('click', function () { fileInput.click(); });
-  dropzone.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' || e.key === ' ') {
+  function bindDropTarget(el) {
+    el.addEventListener('dragover', function (e) {
       e.preventDefault();
-      fileInput.click();
-    }
-  });
+      el.classList.add('is-dragover');
+    });
+    el.addEventListener('dragleave', function () {
+      el.classList.remove('is-dragover');
+    });
+    el.addEventListener('drop', function (e) {
+      e.preventDefault();
+      el.classList.remove('is-dragover');
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleFile(e.dataTransfer.files[0]);
+      }
+    });
+  }
+
+  selectBtn.addEventListener('click', function () { fileInput.click(); });
+  changeBtn.addEventListener('click', function () { fileInput.click(); });
   fileInput.addEventListener('change', function () {
     if (fileInput.files && fileInput.files[0]) handleFile(fileInput.files[0]);
   });
-  stage.addEventListener('dragover', function (e) {
-    e.preventDefault();
-    dropzone.classList.add('is-dragover');
-  });
-  stage.addEventListener('dragleave', function () {
-    dropzone.classList.remove('is-dragover');
-  });
-  stage.addEventListener('drop', function (e) {
-    e.preventDefault();
-    dropzone.classList.remove('is-dragover');
-    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
-      handleFile(e.dataTransfer.files[0]);
-    }
-  });
+  bindDropTarget(landing);
+  bindDropTarget(canvasPane);
 
   /* Preset Buttons */
   presetsWrap.addEventListener('click', function (e) {
-    var btn = e.target.closest('.dop-preset-btn');
+    var btn = e.target.closest('.ilp-preset-btn');
     if (!btn) return;
-    presetsWrap.querySelectorAll('.dop-preset-btn').forEach(function (b) {
+    presetsWrap.querySelectorAll('.ilp-preset-btn').forEach(function (b) {
       b.classList.toggle('is-active', b === btn);
     });
     widthInput.value = btn.getAttribute('data-w');
@@ -729,16 +785,13 @@ COPY EVERYTHING BELOW THIS LINE INTO BLOGGER POST -> HTML VIEW
     if (window.ToolForge) window.ToolForge.toast('Photo downloaded (' + latestSizeKb + ' KB)');
   });
 
-  /* Reset */
+  /* Start Over (Back to Stage 1) */
   resetBtn.addEventListener('click', function () {
     loadedImg = null;
     fileInput.value = '';
     nameInput.value = '';
-    dropzone.style.display = '';
-    previewWrap.classList.remove('is-ready');
-    downloadBtn.disabled = true;
-    metaText.textContent = '0 KB \u00b7 ' + (widthInput.value || 276) + '\u00d7' + (heightInput.value || 354) + ' px \u00b7 JPG';
-    metaDot.classList.remove('is-warn');
+    editor.classList.remove('is-active');
+    landing.classList.remove('is-hidden');
   });
 })();
 </script>
@@ -747,10 +800,10 @@ COPY EVERYTHING BELOW THIS LINE INTO BLOGGER POST -> HTML VIEW
 <p>Many Indian competitive exam portals&#8212;including <strong>NEET UG, UPSC, State PSC, Railway RRB, and Police recruitment forms</strong>&#8212;ask candidates to upload a passport-size photograph with their <strong>full name and Date of Photo (DOP)</strong> printed clearly on a white strip at the bottom. This free online tool adds the name and date strip automatically and compresses the final JPG to your exact required file size (such as <strong>20 KB to 50 KB</strong> or <strong>10 KB to 200 KB</strong>) directly inside your browser.</p>
 
 <ol>
-  <li><strong>Pick your exam preset:</strong> Choose SSC/State PSC, NEET UG, UPSC, IBPS, or PAN Card to load the recommended width, height, and KB limit automatically.</li>
-  <li><strong>Select your passport photo:</strong> Upload a clear front-facing photo against a light or white background. Your photo stays on your device and is never sent to any server.</li>
-  <li><strong>Enter Candidate Name &amp; Date of Photo:</strong> Type your name exactly as printed on your application form and pick a recent date (usually within the last 3 months).</li>
-  <li><strong>Download the JPG:</strong> Check the live KB size and pixel dimensions below the preview, then click <strong>Download Exam Photo (JPG)</strong>.</li>
+  <li><strong>Select your passport photo:</strong> Click <strong>Select Passport Photo</strong> (or drag and drop) to load a clear front-facing photo against a light background. Your photo stays on your device.</li>
+  <li><strong>Choose your exam preset:</strong> Tap SSC/PSC, NEET UG, UPSC, IBPS, or PAN Card in the options panel to set exact width, height, and KB limits in one click.</li>
+  <li><strong>Enter Candidate Name &amp; Date of Photo:</strong> Type your name as printed on your application form and pick a recent date (usually within the last 3 months).</li>
+  <li><strong>Download the JPG:</strong> Verify the live KB size and pixel dimensions below the preview, then click <strong>Download Exam Photo</strong>.</li>
 </ol>
 
 <h2>Standard Exam Photo Dimensions &amp; KB Limits</h2>
@@ -813,12 +866,12 @@ COPY EVERYTHING BELOW THIS LINE INTO BLOGGER POST -> HTML VIEW
 
 <details>
   <summary>How do I make sure the photo stays between 20 KB and 50 KB?</summary>
-  <p>Enter <strong>45</strong> in the <strong>Target Max Size (KB)</strong> field (or click the SSC / IBPS preset). The tool automatically adjusts JPEG compression so the final image lands cleanly under 50 KB without making your face or name text blurry.</p>
+  <p>Enter <strong>45</strong> in the <strong>Target Max File Size (KB)</strong> field (or click the SSC / IBPS preset). The tool automatically adjusts JPEG compression so the final image lands cleanly under 50 KB without making your face or name text blurry.</p>
 </details>
 
 <details>
   <summary>Should the name on the photo be in capital letters?</summary>
-  <p>Yes, capital letters (ALL CAPS) are easier to read on small 200&#215;230 or 276&#215;354 pixel uploads. Keep the <strong>ALL CAPS Name</strong> option checked unless your exam instructions say otherwise.</p>
+  <p>Yes, capital letters (ALL CAPS) are easier to read on small 200&#215;230 or 276&#215;354 pixel uploads. Keep the <strong>ALL CAPS</strong> option checked unless your exam instructions say otherwise.</p>
 </details>
 
 <script type="application/ld+json">
@@ -847,7 +900,7 @@ COPY EVERYTHING BELOW THIS LINE INTO BLOGGER POST -> HTML VIEW
       "name": "How do I make sure the photo stays between 20 KB and 50 KB?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Enter 45 in the Target Max Size (KB) field or click the SSC or IBPS preset. The tool automatically adjusts JPEG compression so the final image stays cleanly under 50 KB while keeping your face and text readable."
+        "text": "Enter 45 in the Target Max File Size (KB) field or click the SSC or IBPS preset. The tool automatically adjusts JPEG compression so the final image stays cleanly under 50 KB while keeping your face and text readable."
       }
     },
     {
@@ -855,7 +908,7 @@ COPY EVERYTHING BELOW THIS LINE INTO BLOGGER POST -> HTML VIEW
       "name": "Should the name on the photo be in capital letters?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, capital letters are easier to read on small passport uploads. Keep the ALL CAPS Name option checked unless your exam instructions specify otherwise."
+        "text": "Yes, capital letters are easier to read on small passport uploads. Keep the ALL CAPS option checked unless your exam instructions specify otherwise."
       }
     }
   ]
