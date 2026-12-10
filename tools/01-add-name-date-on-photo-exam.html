@@ -1,0 +1,570 @@
+<!--
+================================================================================
+TOOL #1 — BLOGGER POST PUBLISHING SETTINGS (DO NOT PASTE THIS COMMENT BLOCK)
+================================================================================
+Post Title:        Add Name and Date on Photo for Exam (Free 20KB–50KB Maker)
+Custom Permalink:  add-name-and-date-on-photo-for-exam
+Labels:            Image Tools, Exam Tools
+Search Description: Add candidate name and date of photo (DOP) on passport size photo online for NEET, UPSC, SSC, and state exams. Resize to exact 20KB–50KB or 350x350px in browser.
+================================================================================
+COPY EVERYTHING BELOW THIS LINE INTO BLOGGER POST -> HTML VIEW
+================================================================================
+-->
+
+<div class="tf-tool" id="tf-dop-app">
+  <style>
+    .dop-presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+    .dop-preset-btn{padding:6px 11px;border-radius:6px;border:1px solid var(--border-strong);background:var(--bg-surface);color:var(--ink-secondary);font-size:12.5px;font-weight:600;cursor:pointer;transition:all 150ms ease}
+    .dop-preset-btn:hover{border-color:var(--ink-primary);color:var(--ink-primary)}
+    .dop-preset-btn.is-active{background:var(--ink-primary);border-color:var(--ink-primary);color:var(--bg-surface)}
+    .dop-workspace{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);gap:18px;align-items:start}
+    .dop-preview-panel{background:var(--bg-surface);border:1px solid var(--border-color);border-radius:10px;padding:16px;text-align:center}
+    .dop-canvas-frame{display:inline-flex;align-items:center;justify-content:center;min-height:240px;width:100%;padding:12px;border-radius:8px;background:var(--bg-subtle);border:1px dashed var(--border-strong);margin-bottom:12px;overflow:hidden}
+    .dop-canvas-frame canvas{max-width:100%;max-height:310px;height:auto;border:1px solid rgba(0,0,0,0.14);background:#fff;display:none}
+    .dop-placeholder{font-size:13px;color:var(--ink-muted);line-height:1.5;max-width:240px}
+    .dop-file-input{display:none}
+    .dop-drop-title{font-weight:700;color:var(--ink-primary);font-size:14.5px;margin-bottom:4px}
+    .dop-drop-sub{font-size:12.5px;color:var(--ink-muted)}
+    .dop-check-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:13px;color:var(--ink-secondary)}
+    .dop-check-row label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:500}
+    .dop-status-badge{display:inline-block;font-family:var(--mono-font);font-size:11.5px;padding:3px 9px;border-radius:5px;background:var(--bg-subtle);color:var(--ink-secondary);margin-bottom:10px}
+    .dop-status-badge.is-ok{background:rgba(21,128,61,0.12);color:#15803D}
+    @media (max-width:780px){.dop-workspace{grid-template-columns:minmax(0,1fr)}}
+  </style>
+
+  <!-- 1-Click Exam Presets -->
+  <div class="tf-field" style="margin-bottom:12px">
+    <span class="tf-label">1. Choose Exam Preset (Auto Sets Dimensions &amp; KB Limit)</span>
+    <div class="dop-presets" id="dop-presets">
+      <button type="button" class="dop-preset-btn is-active" data-w="276" data-h="354" data-kb="45" data-label="SSC / State PSC (20–50 KB)">SSC / State PSC (20–50 KB)</button>
+      <button type="button" class="dop-preset-btn" data-w="413" data-h="531" data-kb="120" data-label="NEET UG (10–200 KB)">NEET UG (413&#215;531)</button>
+      <button type="button" class="dop-preset-btn" data-w="350" data-h="350" data-kb="120" data-label="UPSC (350&#215;350)">UPSC (350&#215;350)</button>
+      <button type="button" class="dop-preset-btn" data-w="200" data-h="230" data-kb="45" data-label="IBPS / Banking (20–50 KB)">IBPS / Bank (200&#215;230)</button>
+      <button type="button" class="dop-preset-btn" data-w="213" data-h="213" data-kb="45" data-label="PAN Card (213&#215;213)">PAN Card (213&#215;213)</button>
+      <button type="button" class="dop-preset-btn" data-w="600" data-h="900" data-kb="150" data-label="Postcard 4&#215;6">NEET Postcard 4&#215;6</button>
+    </div>
+  </div>
+
+  <!-- Upload Dropzone -->
+  <div class="tf-dropzone" id="dop-dropzone" role="button" tabindex="0" aria-label="Upload passport photo">
+    <input type="file" id="dop-file" class="dop-file-input" accept="image/jpeg,image/png,image/webp"/>
+    <div class="dop-drop-title" id="dop-drop-title">Click to select your passport photo or drag &amp; drop here</div>
+    <div class="dop-drop-sub">Supports JPG, PNG, WebP &#8226; 100% browser-based (your photo is never uploaded to any server)</div>
+  </div>
+
+  <div class="dop-workspace" style="margin-top:18px">
+    <!-- Left Controls -->
+    <div>
+      <div class="tf-grid-2">
+        <div class="tf-field">
+          <label class="tf-label" for="dop-name">Candidate Name</label>
+          <input type="text" id="dop-name" class="tf-input" placeholder="e.g. RAHUL SHARMA" maxlength="40"/>
+        </div>
+        <div class="tf-field">
+          <label class="tf-label" for="dop-date">Date of Photo (DOP)</label>
+          <input type="date" id="dop-date" class="tf-input"/>
+        </div>
+      </div>
+
+      <div class="tf-grid-3" style="margin-top:12px">
+        <div class="tf-field">
+          <label class="tf-label" for="dop-width">Width (px)</label>
+          <input type="number" id="dop-width" class="tf-input" value="276" min="100" max="1500"/>
+        </div>
+        <div class="tf-field">
+          <label class="tf-label" for="dop-height">Height (px)</label>
+          <input type="number" id="dop-height" class="tf-input" value="354" min="100" max="1800"/>
+        </div>
+        <div class="tf-field">
+          <label class="tf-label" for="dop-kb">Target Max KB</label>
+          <input type="number" id="dop-kb" class="tf-input" value="45" min="8" max="500"/>
+        </div>
+      </div>
+
+      <div class="tf-grid-3" style="margin-top:12px">
+        <div class="tf-field">
+          <label class="tf-label" for="dop-date-fmt">Date Format</label>
+          <select id="dop-date-fmt" class="tf-select">
+            <option value="dmy-dash">DD-MM-YYYY</option>
+            <option value="dmy-slash">DD/MM/YYYY</option>
+            <option value="dmy-text">DD MMM YYYY</option>
+          </select>
+        </div>
+        <div class="tf-field">
+          <label class="tf-label" for="dop-fit">Photo Framing</label>
+          <select id="dop-fit" class="tf-select">
+            <option value="cover">Auto Fill (Crop)</option>
+            <option value="contain">Fit Whole Photo</option>
+          </select>
+        </div>
+        <div class="tf-field">
+          <label class="tf-label" for="dop-strip-size">Name Strip Size</label>
+          <select id="dop-strip-size" class="tf-select">
+            <option value="0.16">Compact (16%)</option>
+            <option value="0.20" selected="selected">Standard (20%)</option>
+            <option value="0.24">Large (24%)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="dop-check-row">
+        <label><input type="checkbox" id="dop-upper" checked="checked"/> ALL CAPS Name</label>
+        <label><input type="checkbox" id="dop-prefix"/> Add "DOP:" prefix</label>
+        <label><input type="checkbox" id="dop-border" checked="checked"/> Thin black border</label>
+      </div>
+
+      <div class="tf-actions">
+        <button type="button" class="tf-btn tf-btn-primary" id="dop-download" disabled="disabled">Download Exam Photo (JPG)</button>
+        <button type="button" class="tf-btn tf-btn-secondary" id="dop-reset">Reset</button>
+      </div>
+    </div>
+
+    <!-- Right Live Preview -->
+    <div class="dop-preview-panel">
+      <div class="dop-status-badge" id="dop-status">Waiting for photo</div>
+      <div class="dop-canvas-frame">
+        <canvas id="dop-canvas"></canvas>
+        <div class="dop-placeholder" id="dop-placeholder">Upload a photo to see live preview with Name &amp; Date strip and exact KB output.</div>
+      </div>
+      <div class="tf-stats" style="margin-top:0">
+        <div class="tf-stat">
+          <span class="tf-stat-val" id="dop-out-kb">0 KB</span>
+          <span class="tf-stat-label">Output Size</span>
+        </div>
+        <div class="tf-stat">
+          <span class="tf-stat-val" id="dop-out-dim">276&#215;354</span>
+          <span class="tf-stat-label">Dimensions (px)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+(function () {
+  'use strict';
+
+  var fileInput = document.getElementById('dop-file');
+  var dropzone = document.getElementById('dop-dropzone');
+  var dropTitle = document.getElementById('dop-drop-title');
+  var nameInput = document.getElementById('dop-name');
+  var dateInput = document.getElementById('dop-date');
+  var widthInput = document.getElementById('dop-width');
+  var heightInput = document.getElementById('dop-height');
+  var kbInput = document.getElementById('dop-kb');
+  var fmtSelect = document.getElementById('dop-date-fmt');
+  var fitSelect = document.getElementById('dop-fit');
+  var stripSelect = document.getElementById('dop-strip-size');
+  var upperCheck = document.getElementById('dop-upper');
+  var prefixCheck = document.getElementById('dop-prefix');
+  var borderCheck = document.getElementById('dop-border');
+  var downloadBtn = document.getElementById('dop-download');
+  var resetBtn = document.getElementById('dop-reset');
+  var canvas = document.getElementById('dop-canvas');
+  var placeholder = document.getElementById('dop-placeholder');
+  var statusBadge = document.getElementById('dop-status');
+  var outKbEl = document.getElementById('dop-out-kb');
+  var outDimEl = document.getElementById('dop-out-dim');
+  var presetsWrap = document.getElementById('dop-presets');
+
+  if (!canvas || !fileInput) return;
+
+  var loadedImg = null;
+  var latestBlobUrl = null;
+  var latestSizeKb = 0;
+
+  /* Default today's date */
+  var today = new Date();
+  var yyyy = today.getFullYear();
+  var mm = String(today.getMonth() + 1).padStart(2, '0');
+  var dd = String(today.getDate()).padStart(2, '0');
+  dateInput.value = yyyy + '-' + mm + '-' + dd;
+
+  function formatDateStr(isoDate, mode) {
+    if (!isoDate) return '';
+    var parts = isoDate.split('-');
+    if (parts.length !== 3) return isoDate;
+    var y = parts[0], m = parts[1], d = parts[2];
+    var months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+    if (mode === 'dmy-slash') return d + '/' + m + '/' + y;
+    if (mode === 'dmy-text') return d + ' ' + months[Math.max(0, parseInt(m, 10) - 1)] + ' ' + y;
+    return d + '-' + m + '-' + y;
+  }
+
+  function fitFontSize(ctx, text, maxW, startPx, minPx) {
+    var px = startPx;
+    while (px > minPx) {
+      ctx.font = '700 ' + px + 'px Arial, Helvetica, sans-serif';
+      if (ctx.measureText(text).width <= maxW) break;
+      px -= 1;
+    }
+    return px;
+  }
+
+  function dataUrlByteSize(dataUrl) {
+    var base64 = dataUrl.split(',')[1] || '';
+    return Math.ceil((base64.length * 3) / 4);
+  }
+
+  function compressToTargetKb(cvs, targetKb) {
+    var targetBytes = Math.max(8, targetKb) * 1024;
+    var highUrl = cvs.toDataURL('image/jpeg', 0.95);
+    if (dataUrlByteSize(highUrl) <= targetBytes) {
+      return highUrl;
+    }
+
+    var low = 0.08;
+    var high = 0.94;
+    var bestUrl = cvs.toDataURL('image/jpeg', low);
+
+    for (var i = 0; i < 9; i++) {
+      var mid = (low + high) / 2;
+      var testUrl = cvs.toDataURL('image/jpeg', mid);
+      if (dataUrlByteSize(testUrl) <= targetBytes) {
+        bestUrl = testUrl;
+        low = mid;
+      } else {
+        high = mid;
+      }
+    }
+    return bestUrl;
+  }
+
+  function dataUrlToBlob(dataUrl) {
+    var arr = dataUrl.split(',');
+    var mime = arr[0].match(/:(.*?);/)[1];
+    var bstr = atob(arr[1]);
+    var n = bstr.length;
+    var u8 = new Uint8Array(n);
+    while (n--) u8[n] = bstr.charCodeAt(n);
+    return new Blob([u8], { type: mime });
+  }
+
+  function renderPhoto() {
+    var w = Math.max(100, Math.min(1500, parseInt(widthInput.value, 10) || 276));
+    var h = Math.max(100, Math.min(1800, parseInt(heightInput.value, 10) || 354));
+    var targetKb = Math.max(8, Math.min(500, parseInt(kbInput.value, 10) || 45));
+    outDimEl.textContent = w + '\u00d7' + h;
+
+    if (!loadedImg) return;
+
+    canvas.width = w;
+    canvas.height = h;
+    var ctx = canvas.getContext('2d');
+
+    /* Clean white background */
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, w, h);
+
+    var rawName = nameInput.value.trim();
+    if (upperCheck.checked) rawName = rawName.toUpperCase();
+    var rawDate = formatDateStr(dateInput.value, fmtSelect.value);
+    if (rawDate && prefixCheck.checked) rawDate = 'DOP: ' + rawDate;
+
+    var hasStrip = Boolean(rawName || rawDate);
+    var stripRatio = parseFloat(stripSelect.value) || 0.20;
+    var stripH = hasStrip ? Math.round(h * stripRatio) : 0;
+    var photoH = h - stripH;
+
+    /* Draw image into top photo area */
+    var imgW = loadedImg.naturalWidth || loadedImg.width;
+    var imgH = loadedImg.naturalHeight || loadedImg.height;
+    var imgRatio = imgW / imgH;
+    var boxRatio = w / photoH;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, w, photoH);
+    ctx.clip();
+
+    if (fitSelect.value === 'contain') {
+      var drawW = w, drawH = photoH, dx = 0, dy = 0;
+      if (imgRatio > boxRatio) {
+        drawH = w / imgRatio;
+        dy = (photoH - drawH) / 2;
+      } else {
+        drawW = photoH * imgRatio;
+        dx = (w - drawW) / 2;
+      }
+      ctx.drawImage(loadedImg, dx, dy, drawW, drawH);
+    } else {
+      var sx = 0, sy = 0, sw = imgW, sh = imgH;
+      if (imgRatio > boxRatio) {
+        sw = imgH * boxRatio;
+        sx = (imgW - sw) / 2;
+      } else {
+        sh = imgW / boxRatio;
+        sy = (imgH - sh) * 0.22; /* Favor upper face framing */
+      }
+      ctx.drawImage(loadedImg, sx, sy, sw, sh, 0, 0, w, photoH);
+    }
+    ctx.restore();
+
+    /* Draw Name + Date White Strip */
+    if (hasStrip) {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, photoH, w, stripH);
+
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, photoH + 0.5);
+      ctx.lineTo(w, photoH + 0.5);
+      ctx.stroke();
+
+      ctx.fillStyle = '#000000';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      var padX = Math.max(8, Math.round(w * 0.06));
+      var maxTextW = w - padX * 2;
+      var basePx = Math.max(11, Math.round(stripH * (rawName && rawDate ? 0.34 : 0.44)));
+
+      if (rawName && rawDate) {
+        var namePx = fitFontSize(ctx, rawName, maxTextW, basePx, 9);
+        ctx.font = '700 ' + namePx + 'px Arial, Helvetica, sans-serif';
+        ctx.fillText(rawName, w / 2, photoH + stripH * 0.33);
+
+        var datePx = fitFontSize(ctx, rawDate, maxTextW, Math.max(9, Math.round(basePx * 0.90)), 8);
+        ctx.font = '600 ' + datePx + 'px Arial, Helvetica, sans-serif';
+        ctx.fillText(rawDate, w / 2, photoH + stripH * 0.72);
+      } else {
+        var singleText = rawName || rawDate;
+        var singlePx = fitFontSize(ctx, singleText, maxTextW, basePx, 9);
+        ctx.font = '700 ' + singlePx + 'px Arial, Helvetica, sans-serif';
+        ctx.fillText(singleText, w / 2, photoH + stripH / 2);
+      }
+    }
+
+    /* Optional thin black border */
+    if (borderCheck.checked) {
+      ctx.strokeStyle = '#18181B';
+      ctx.lineWidth = Math.max(1, Math.round(w / 220));
+      ctx.strokeRect(0.5, 0.5, w - 1, h - 1);
+    }
+
+    /* Compress to exact Target KB */
+    var finalDataUrl = compressToTargetKb(canvas, targetKb);
+    var blob = dataUrlToBlob(finalDataUrl);
+    latestSizeKb = Math.round((blob.size / 1024) * 10) / 10;
+
+    if (latestBlobUrl) URL.revokeObjectURL(latestBlobUrl);
+    latestBlobUrl = URL.createObjectURL(blob);
+
+    canvas.style.display = 'block';
+    placeholder.style.display = 'none';
+    downloadBtn.disabled = false;
+    outKbEl.textContent = latestSizeKb + ' KB';
+
+    statusBadge.textContent = 'Ready \u2022 ' + latestSizeKb + ' KB JPG (' + w + '\u00d7' + h + ')';
+    statusBadge.classList.add('is-ok');
+  }
+
+  function handleFile(file) {
+    if (!file || !file.type.match(/^image\//)) {
+      if (window.ToolForge) window.ToolForge.toast('Please choose a valid JPG, PNG, or WebP photo');
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      var img = new Image();
+      img.onload = function () {
+        loadedImg = img;
+        dropTitle.textContent = 'Selected: ' + file.name + ' (' + Math.round(file.size / 1024) + ' KB)';
+        renderPhoto();
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  /* Dropzone Events */
+  dropzone.addEventListener('click', function () { fileInput.click(); });
+  dropzone.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      fileInput.click();
+    }
+  });
+  fileInput.addEventListener('change', function () {
+    if (fileInput.files && fileInput.files[0]) handleFile(fileInput.files[0]);
+  });
+  dropzone.addEventListener('dragover', function (e) {
+    e.preventDefault();
+    dropzone.style.borderColor = 'var(--main-color)';
+  });
+  dropzone.addEventListener('dragleave', function () {
+    dropzone.style.borderColor = '';
+  });
+  dropzone.addEventListener('drop', function (e) {
+    e.preventDefault();
+    dropzone.style.borderColor = '';
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+      handleFile(e.dataTransfer.files[0]);
+    }
+  });
+
+  /* Preset Buttons */
+  presetsWrap.addEventListener('click', function (e) {
+    var btn = e.target.closest('.dop-preset-btn');
+    if (!btn) return;
+    presetsWrap.querySelectorAll('.dop-preset-btn').forEach(function (b) {
+      b.classList.toggle('is-active', b === btn);
+    });
+    widthInput.value = btn.getAttribute('data-w');
+    heightInput.value = btn.getAttribute('data-h');
+    kbInput.value = btn.getAttribute('data-kb');
+    renderPhoto();
+  });
+
+  /* Live Re-render on Input Changes */
+  [nameInput, dateInput, widthInput, heightInput, kbInput, fmtSelect, fitSelect, stripSelect, upperCheck, prefixCheck, borderCheck].forEach(function (el) {
+    el.addEventListener('input', renderPhoto);
+    el.addEventListener('change', renderPhoto);
+  });
+
+  /* Download */
+  downloadBtn.addEventListener('click', function () {
+    if (!latestBlobUrl) return;
+    var safeName = (nameInput.value.trim() || 'exam-photo').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    var a = document.createElement('a');
+    a.href = latestBlobUrl;
+    a.download = safeName + '-name-date-' + Math.round(latestSizeKb) + 'kb.jpg';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    if (window.ToolForge) window.ToolForge.toast('Photo downloaded (' + latestSizeKb + ' KB)');
+  });
+
+  /* Reset */
+  resetBtn.addEventListener('click', function () {
+    loadedImg = null;
+    fileInput.value = '';
+    nameInput.value = '';
+    dropTitle.textContent = 'Click to select your passport photo or drag & drop here';
+    canvas.style.display = 'none';
+    placeholder.style.display = 'block';
+    downloadBtn.disabled = true;
+    outKbEl.textContent = '0 KB';
+    statusBadge.textContent = 'Waiting for photo';
+    statusBadge.classList.remove('is-ok');
+  });
+})();
+</script>
+
+<h2>How to Add Name and Date on Passport Photo for Exam Forms</h2>
+<p>Many Indian competitive exam portals—including <strong>NEET UG, UPSC, State PSC, Railway RRB, and Police recruitment forms</strong>—ask candidates to upload a passport-size photograph with their <strong>full name and Date of Photo (DOP)</strong> printed clearly on a white strip at the bottom. This free online tool adds the name and date strip automatically and compresses the final JPG to your exact required file size (such as <strong>20 KB to 50 KB</strong> or <strong>10 KB to 200 KB</strong>) directly inside your browser.</p>
+
+<ol>
+  <li><strong>Pick your exam preset:</strong> Choose SSC/State PSC, NEET UG, UPSC, IBPS, or PAN Card to load the recommended width, height, and KB limit automatically.</li>
+  <li><strong>Upload your passport photo:</strong> Select a clear front-facing photo against a light or white background. Your photo stays on your device and is never sent to any external server.</li>
+  <li><strong>Enter Candidate Name &amp; Date of Photo:</strong> Type your name exactly as printed on your application form and pick a recent date (usually within the last 3 months).</li>
+  <li><strong>Download the JPG:</strong> Check the live KB readout and pixel dimensions, then click <strong>Download Exam Photo (JPG)</strong>.</li>
+</ol>
+
+<h2>Standard Exam Photo Dimensions &amp; KB Limits</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Exam / Portal</th>
+      <th>Recommended Dimensions</th>
+      <th>Allowed File Size</th>
+      <th>Format</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>SSC / State PSC / Railway</td>
+      <td>276 &#215; 354 px (3.5 &#215; 4.5 cm)</td>
+      <td>20 KB – 50 KB</td>
+      <td>JPG / JPEG</td>
+    </tr>
+    <tr>
+      <td>NEET UG (Passport Photo)</td>
+      <td>413 &#215; 531 px</td>
+      <td>10 KB – 200 KB</td>
+      <td>JPG / JPEG</td>
+    </tr>
+    <tr>
+      <td>UPSC (CSE, NDA, CDS)</td>
+      <td>350 &#215; 350 px to 1000 &#215; 1000 px</td>
+      <td>20 KB – 200 KB</td>
+      <td>JPG / JPEG</td>
+    </tr>
+    <tr>
+      <td>IBPS / SBI Banking</td>
+      <td>200 &#215; 230 px</td>
+      <td>20 KB – 50 KB</td>
+      <td>JPG / JPEG</td>
+    </tr>
+    <tr>
+      <td>PAN Card (NSDL / UTIITSL)</td>
+      <td>213 &#215; 213 px</td>
+      <td>20 KB – 50 KB</td>
+      <td>JPG / JPEG</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Frequently Asked Questions</h2>
+
+<details>
+  <summary>Is my passport photo uploaded to any server?</summary>
+  <p>No. Everything runs 100% locally inside your web browser using HTML5 Canvas. Your personal photograph never leaves your phone or computer.</p>
+</details>
+
+<details>
+  <summary>What date should I put on an exam passport photo (DOP)?</summary>
+  <p>Enter the recent date when the photo was taken. Most exam notifications (like NEET UG and UPSC) require the photo to be taken within the last 3 months prior to the application closing date.</p>
+</details>
+
+<details>
+  <summary>How do I make sure the photo stays between 20 KB and 50 KB?</summary>
+  <p>Enter <strong>45</strong> in the <strong>Target Max KB</strong> field (or click the SSC / IBPS preset). The tool automatically adjusts JPEG compression so the final image lands cleanly under 50 KB without making your face or name text blurry.</p>
+</details>
+
+<details>
+  <summary>Should the name on the photo be in capital letters?</summary>
+  <p>Yes, capital letters (ALL CAPS) are easier to read on small 200&#215;230 or 276&#215;354 pixel uploads. Keep the <strong>ALL CAPS Name</strong> option checked unless your exam instructions say otherwise.</p>
+</details>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is my passport photo uploaded to any server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Everything runs 100% locally inside your web browser using HTML5 Canvas. Your personal photograph never leaves your phone or computer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What date should I put on an exam passport photo (DOP)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter the recent date when the photo was taken. Most exam notifications like NEET UG and UPSC require the photo to be taken within the last 3 months prior to the application closing date."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I make sure the photo stays between 20 KB and 50 KB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter 45 in the Target Max KB field or click the SSC or IBPS preset. The tool automatically adjusts JPEG compression so the final image stays cleanly under 50 KB while keeping your face and text readable."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should the name on the photo be in capital letters?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, capital letters are easier to read on small passport uploads. Keep the ALL CAPS Name option checked unless your exam instructions specify otherwise."
+      }
+    }
+  ]
+}
+</script>
