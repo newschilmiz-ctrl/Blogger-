@@ -2790,13 +2790,17 @@ body#layout #footer-menu { width: 100%; }
       <title><data:view.title.escaped/></title>
       <link href='https://fonts.googleapis.com' rel='preconnect'/>
       <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
-      <link href='https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap' rel='stylesheet'/>
+      <link href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap' rel='stylesheet'/>
       <link href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css' rel='stylesheet'/>
       <b:tag cond='data:blog.languageDirection == &quot;rtl&quot;' href='https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&amp;display=swap' name='link' rel='stylesheet'/>
       <link expr:href='data:blog.blogspotFaviconUrl' rel='icon' type='image/x-icon'/>
       <meta expr:content='data:skin.vars.main_color' name='theme-color'/>
       <link expr:href='data:view.url.canonical' rel='canonical'/>
-      <meta expr:content='data:view.description.escaped' name='description'/>
+      <b:if cond='data:view.description'>
+        <meta expr:content='data:view.description.escaped' name='description'/>
+      <b:elseif cond='data:view.isHomepage'/>
+        <meta content='Free online exam photo, signature, PAN card, and document resizer tools with exact KB and DPI control. 100% browser-based and private.' name='description'/>
+      </b:if>
       <b:include name='customOpenGraphMetaData'/>
       <data:blog.feedLinks/>
       <data:blog.meTag/>
@@ -2816,7 +2820,10 @@ body#layout #footer-menu { width: 100%; }
       <meta expr:content='data:view.isSingleItem ? &quot;article&quot; : &quot;website&quot;' property='og:type'/>
       <meta expr:content='data:view.title.escaped' property='og:title'/>
       <meta expr:content='data:view.url.canonical' property='og:url'/>
-      <meta expr:content='data:view.description.escaped' property='og:description'/>
+      <b:if cond='data:view.description'>
+        <meta expr:content='data:view.description.escaped' property='og:description'/>
+        <meta expr:content='data:view.description.escaped' name='twitter:description'/>
+      </b:if>
       <meta expr:content='data:blog.title.escaped' property='og:site_name'/>
       <b:if cond='data:view.featuredImage'>
         <meta expr:content='resizeImage(data:view.featuredImage, 1200)' property='og:image'/>
@@ -2824,7 +2831,6 @@ body#layout #footer-menu { width: 100%; }
       </b:if>
       <meta content='summary_large_image' name='twitter:card'/>
       <meta expr:content='data:view.title.escaped' name='twitter:title'/>
-      <meta expr:content='data:view.description.escaped' name='twitter:description'/>
     </b:includable>
 
     <b:includable id='theme-body-class'>
@@ -3001,20 +3007,14 @@ body#layout #footer-menu { width: 100%; }
                 <b:widget-setting name='sorting'>NONE</b:widget-setting>
                 <b:widget-setting name='text-0'>All Tools</b:widget-setting>
                 <b:widget-setting name='link-0'>/</b:widget-setting>
-                <b:widget-setting name='text-1'>Text Tools</b:widget-setting>
-                <b:widget-setting name='link-1'>/search/label/Text%20Tools</b:widget-setting>
+                <b:widget-setting name='text-1'>Exam Tools</b:widget-setting>
+                <b:widget-setting name='link-1'>/search/label/Exam%20Tools</b:widget-setting>
                 <b:widget-setting name='text-2'>Image Tools</b:widget-setting>
                 <b:widget-setting name='link-2'>/search/label/Image%20Tools</b:widget-setting>
-                <b:widget-setting name='text-3'>SEO Tools</b:widget-setting>
-                <b:widget-setting name='link-3'>/search/label/SEO%20Tools</b:widget-setting>
-                <b:widget-setting name='text-4'>Developer</b:widget-setting>
-                <b:widget-setting name='link-4'>/search/label/Developer</b:widget-setting>
-                <b:widget-setting name='text-5'>_JSON &amp; Code</b:widget-setting>
-                <b:widget-setting name='link-5'>/search/label/Developer</b:widget-setting>
-                <b:widget-setting name='text-6'>_Converters</b:widget-setting>
-                <b:widget-setting name='link-6'>/search/label/Converters</b:widget-setting>
-                <b:widget-setting name='text-7'>Calculators</b:widget-setting>
-                <b:widget-setting name='link-7'>/search/label/Calculators</b:widget-setting>
+                <b:widget-setting name='text-3'>About</b:widget-setting>
+                <b:widget-setting name='link-3'>/p/about.html</b:widget-setting>
+                <b:widget-setting name='text-4'>Contact</b:widget-setting>
+                <b:widget-setting name='link-4'>/p/contact.html</b:widget-setting>
               </b:widget-settings>
               <b:includable id='main' var='this'>
                 <b:include name='content'/>
@@ -3056,9 +3056,8 @@ body#layout #footer-menu { width: 100%; }
         <b:section class='hero-section' cond='data:view.isHomepage or data:view.isLayoutMode' id='hero-section' maxwidgets='1' name='Hero Banner Text' showaddelement='yes'>
           <b:widget id='HTML102' locked='false' title='Directory Heading' type='HTML' version='2' visible='true'>
             <b:widget-settings>
-              <b:widget-setting name='content'><![CDATA[<span class="hero-kicker">Web Utility Directory</span>
-<h1 class="hero-title">Everyday tools, zero clutter.</h1>
-<p class="hero-subtitle">Pick a utility below or filter by keyword. Everything runs directly in your browser with no sign-up required.</p>]]></b:widget-setting>
+              <b:widget-setting name='content'><![CDATA[<h1 class="hero-title">Free Exam Photo, Signature &amp; Document Tools</h1>
+<p class="hero-subtitle">Resize passport photos, signatures, handwritten declarations, and PAN card files to exact KB and DPI directly in your browser. 100% private.</p>]]></b:widget-setting>
             </b:widget-settings>
             <b:includable id='main'>
               <b:include name='html-content'/>
@@ -3071,7 +3070,7 @@ body#layout #footer-menu { width: 100%; }
             <div class='hero-search-box'>
               <form class='hero-search-form' expr:action='data:blog.searchUrl' id='hero-search-form' role='search'>
                 <svg class='hero-search-icon' fill='none' height='18' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' width='18'><circle cx='11' cy='11' r='8'/><line x1='21' x2='16.65' y1='21' y2='16.65'/></svg>
-                <input autocomplete='off' class='hero-search-input' id='hero-tool-search' name='q' placeholder='Filter tools (word counter, json, image, seo)...' type='search'/>
+                <input autocomplete='off' class='hero-search-input' id='hero-tool-search' name='q' placeholder='Search tools (PAN card, IBPS, signature, photo, DPI)...' type='search'/>
                 <button aria-label='Clear Search' class='hero-search-clear' id='hero-search-clear' type='button'>
                   <svg fill='none' height='15' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' width='15'><line x1='18' x2='6' y1='6' y2='18'/><line x1='6' x2='18' y1='6' y2='18'/></svg>
                 </button>
@@ -3080,12 +3079,12 @@ body#layout #footer-menu { width: 100%; }
               <div class='hero-search-results' id='hero-search-results'/>
             </div>
             <div class='hero-quick-row'>
-              <span class='hero-quick-label'>Try:</span>
-              <button class='hero-quick-chip' data-quick-query='JSON' type='button'>JSON</button>
-              <button class='hero-quick-chip' data-quick-query='Text' type='button'>Text</button>
-              <button class='hero-quick-chip' data-quick-query='Image' type='button'>Image</button>
-              <button class='hero-quick-chip' data-quick-query='SEO' type='button'>SEO</button>
-              <button class='hero-quick-chip' data-quick-query='Calculator' type='button'>Calculator</button>
+              <span class='hero-quick-label'>Popular:</span>
+              <button class='hero-quick-chip' data-quick-query='Photo' type='button'>Photo</button>
+              <button class='hero-quick-chip' data-quick-query='Signature' type='button'>Signature</button>
+              <button class='hero-quick-chip' data-quick-query='IBPS' type='button'>IBPS</button>
+              <button class='hero-quick-chip' data-quick-query='PAN' type='button'>PAN Card</button>
+              <button class='hero-quick-chip' data-quick-query='Exam' type='button'>Exam</button>
             </div>
           </div>
         </b:if>
@@ -3497,12 +3496,12 @@ body#layout #footer-menu { width: 100%; }
                 <b:widget-settings>
                   <b:widget-setting name='content'><![CDATA[<div class="site-note-bar">
   <div class="site-note-copy">
-    <h2>Built as a practical daily toolbox</h2>
-    <p>Every utility here is kept small, fast, and focused on one job. Your text, code, and files are processed right inside your browser whenever possible.</p>
+    <h2>100% Browser-Based &amp; Private Exam Tools</h2>
+    <p>Every photo, signature, and document resizer here runs directly inside your browser. Your personal documents are never uploaded to any external server.</p>
   </div>
   <div class="site-note-actions">
     <span class="site-note-tip">Press <kbd>/</kbd> or <kbd>Ctrl+K</kbd> to jump</span>
-    <a class="site-note-btn" href="/p/contact.html">Suggest a tool &#8594;</a>
+    <a class="site-note-btn" href="/p/contact.html">Request a tool &#8594;</a>
   </div>
 </div>]]></b:widget-setting>
                 </b:widget-settings>
@@ -3619,21 +3618,17 @@ body#layout #footer-menu { width: 100%; }
         <b:section class='footer-top-grid zeniflix-pro-about-section' id='zeniflix-pro-about-section' maxwidgets='2' name='Footer About and Social' showaddelement='yes'>
           <b:widget id='HTML104' locked='true' title='About Us' type='HTML' version='2' visible='true'>
             <b:widget-settings>
-              <b:widget-setting name='content'>Fast, free, browser-based online tools crafted to simplify everyday productivity, development, and SEO tasks.</b:widget-setting>
+              <b:widget-setting name='content'>Free, fast, browser-based exam photo, signature, and document resizer tools built for students and applicants. No login, no watermarks, and zero server uploads.</b:widget-setting>
             </b:widget-settings>
             <b:includable id='main'><b:include name='html-content'/></b:includable>
           </b:widget>
-          <b:widget id='LinkList103' locked='true' title='Social Links' type='LinkList' version='2' visible='true'>
+          <b:widget id='LinkList103' locked='true' title='Social Links' type='LinkList' version='2' visible='false'>
             <b:widget-settings>
               <b:widget-setting name='sorting'>NONE</b:widget-setting>
-              <b:widget-setting name='text-0'>github</b:widget-setting>
-              <b:widget-setting name='link-0'>https://github.com/</b:widget-setting>
-              <b:widget-setting name='text-1'>x-twitter</b:widget-setting>
-              <b:widget-setting name='link-1'>https://x.com/</b:widget-setting>
-              <b:widget-setting name='text-2'>youtube</b:widget-setting>
-              <b:widget-setting name='link-2'>https://youtube.com/</b:widget-setting>
-              <b:widget-setting name='text-3'>telegram</b:widget-setting>
-              <b:widget-setting name='link-3'>https://t.me/</b:widget-setting>
+              <b:widget-setting name='text-0'>youtube</b:widget-setting>
+              <b:widget-setting name='link-0'>https://youtube.com/</b:widget-setting>
+              <b:widget-setting name='text-1'>telegram</b:widget-setting>
+              <b:widget-setting name='link-1'>https://t.me/</b:widget-setting>
             </b:widget-settings>
             <b:includable id='main' var='this'><b:include name='linklist-content'/></b:includable>
             <b:includable id='content'><b:include name='linklist-content'/></b:includable>
