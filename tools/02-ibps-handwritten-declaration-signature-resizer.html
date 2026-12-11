@@ -1,0 +1,974 @@
+<!--
+================================================================================
+TOOL #2 — BLOGGER POST PUBLISHING SETTINGS (DO NOT PASTE THIS COMMENT BLOCK)
+================================================================================
+Post Title:        IBPS Handwritten Declaration & Signature Resizer (800×400, 200 DPI)
+Custom Permalink:  ibps-handwritten-declaration-signature-resizer
+Labels:            Image Tools, Exam Tools
+Search Description: Resize IBPS & SBI handwritten declaration to 800×400 px (50KB–100KB), signature to 140×60 px (10KB–20KB), and left thumb impression to 240×240 px (20KB–50KB) at exact 200 DPI JPG online.
+================================================================================
+COPY EVERYTHING BELOW THIS LINE INTO BLOGGER POST -> HTML VIEW
+================================================================================
+-->
+
+<div class="tf-tool" id="tf-ibps-app">
+  <style>
+    .ibps-file-input {
+      display: none;
+    }
+
+    /* STAGE 1: iLovePDF Open Upload Screen */
+    .ibps-landing {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px 16px 46px;
+      border-radius: 14px;
+      transition: background-color 160ms ease, outline-color 160ms ease;
+    }
+
+    .ibps-landing.is-dragover {
+      background: var(--main-soft);
+      outline: 2px dashed var(--main-color);
+      outline-offset: -4px;
+    }
+
+    .ibps-landing.is-hidden {
+      display: none;
+    }
+
+    .ibps-subtitle {
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      max-width: 620px;
+      margin: 0 auto 28px;
+    }
+
+    .ibps-select-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-width: 300px;
+      max-width: 100%;
+      height: 66px;
+      padding: 0 36px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--main-color);
+      color: #FFFFFF;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(229, 50, 45, 0.28);
+      transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    }
+
+    .ibps-select-btn:hover {
+      background: var(--main-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(229, 50, 45, 0.34);
+    }
+
+    .ibps-drop-note {
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .ibps-privacy-note {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      opacity: 0.85;
+    }
+
+    /* STAGE 2: iLovePDF Split Studio */
+    .ibps-editor {
+      display: none;
+      grid-template-columns: minmax(0, 1fr) 370px;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ibps-editor.is-active {
+      display: grid;
+    }
+
+    .ibps-canvas-pane {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 460px;
+      padding: 32px 24px;
+      background: var(--bg-page);
+      border-right: 1px solid var(--border-color);
+    }
+
+    .ibps-canvas-pane.is-dragover {
+      background: var(--main-soft);
+    }
+
+    .ibps-stage {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ibps-stage canvas {
+      max-width: 100%;
+      max-height: 330px;
+      width: auto;
+      height: auto;
+      display: block;
+      background: #FFFFFF;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.13);
+    }
+
+    .ibps-canvas-bar {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+    }
+
+    .ibps-size-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      font-family: var(--mono-font);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .ibps-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16A34A;
+      flex-shrink: 0;
+    }
+
+    .ibps-dot.is-warn {
+      background: #D97706;
+    }
+
+    .ibps-tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 140ms ease, color 140ms ease;
+    }
+
+    .ibps-tool-btn:hover {
+      border-color: var(--main-color);
+      color: var(--main-color);
+    }
+
+    /* Right White Options Sidebar */
+    .ibps-sidebar {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+      min-width: 0;
+    }
+
+    .ibps-sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .ibps-sidebar-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+
+    .ibps-reset-link {
+      border: 0;
+      background: transparent;
+      padding: 4px 6px;
+      color: var(--ink-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ibps-reset-link:hover {
+      color: var(--main-color);
+    }
+
+    .ibps-sidebar-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .ibps-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ibps-preset-btn {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 140ms ease;
+    }
+
+    .ibps-preset-btn:hover {
+      border-color: var(--main-color);
+      color: var(--main-color);
+    }
+
+    .ibps-preset-btn.is-active {
+      background: var(--main-color);
+      border-color: var(--main-color);
+      color: #FFFFFF;
+    }
+
+    .ibps-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .ibps-checks {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 2px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .ibps-checks label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .ibps-checks input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--main-color);
+      cursor: pointer;
+    }
+
+    .ibps-sidebar-foot {
+      padding: 16px 20px 20px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .ibps-download-btn {
+      width: 100%;
+      height: 52px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--main-color);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(229, 50, 45, 0.25);
+      transition: background-color 150ms ease, transform 150ms ease;
+    }
+
+    .ibps-download-btn:hover {
+      background: var(--main-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Copyable Declaration Text Strip in Guide */
+    .ibps-copy-box {
+      max-width: 820px;
+      margin: 16px auto;
+      padding: 16px 18px;
+      border-left: 3px solid var(--main-color);
+      background: var(--bg-surface);
+      border-radius: 0 8px 8px 0;
+      border-top: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .ibps-copy-box p {
+      margin: 0 0 10px;
+      font-style: italic;
+      color: var(--ink-primary);
+    }
+
+    .ibps-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ibps-copy-btn:hover {
+      border-color: var(--main-color);
+      color: var(--main-color);
+    }
+
+    @media (max-width: 919px) {
+      .ibps-editor {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .ibps-canvas-pane {
+        min-height: 260px;
+        padding: 24px 16px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border-color);
+      }
+      .ibps-stage canvas {
+        max-height: 240px;
+      }
+    }
+
+    @media (max-width: 599px) {
+      .ibps-landing {
+        padding: 12px 6px 34px;
+      }
+      .ibps-subtitle {
+        font-size: 15px;
+        margin-bottom: 22px;
+      }
+      .ibps-select-btn {
+        width: 100%;
+        min-width: 0;
+        height: 60px;
+        font-size: 17.5px;
+        padding: 0 18px;
+      }
+      .ibps-presets {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .ibps-sidebar-head,
+      .ibps-sidebar-body,
+      .ibps-sidebar-foot {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+  </style>
+
+  <input type="file" id="ibps-file" class="ibps-file-input" accept="image/jpeg,image/png,image/webp"/>
+
+  <!-- STAGE 1: Clean iLovePDF Upload Screen -->
+  <div class="ibps-landing" id="ibps-landing">
+    <p class="ibps-subtitle">Resize IBPS &amp; SBI Handwritten Declaration (800&#215;400, 50&#8211;100 KB), Signature (140&#215;60, 10&#8211;20 KB), or Left Thumb Impression (240&#215;240, 20&#8211;50 KB) at exact 200 DPI JPG.</p>
+    <button type="button" class="ibps-select-btn" id="ibps-select-btn">
+      <span>Select Declaration or Signature</span>
+    </button>
+    <div class="ibps-drop-note">or drop JPG / PNG scan here</div>
+    <div class="ibps-privacy-note">100% browser-based &#183; True 200 DPI JPG header &#183; Never uploaded</div>
+  </div>
+
+  <!-- STAGE 2: iLovePDF Split Editor -->
+  <div class="ibps-editor" id="ibps-editor">
+    <div class="ibps-canvas-pane" id="ibps-canvas-pane">
+      <div class="ibps-stage">
+        <canvas id="ibps-canvas"></canvas>
+      </div>
+      <div class="ibps-canvas-bar">
+        <span class="ibps-size-pill">
+          <span class="ibps-dot" id="ibps-meta-dot"></span>
+          <span id="ibps-meta-text">0 KB &#183; 800&#215;400 px &#183; 200 DPI</span>
+        </span>
+        <button type="button" class="ibps-tool-btn" id="ibps-rotate-btn">&#8635; Rotate 90&#176;</button>
+        <button type="button" class="ibps-tool-btn" id="ibps-change-btn">+ Change image</button>
+      </div>
+    </div>
+
+    <div class="ibps-sidebar">
+      <div class="ibps-sidebar-head">
+        <h2 class="ibps-sidebar-title">Document Options</h2>
+        <button type="button" class="ibps-reset-link" id="ibps-reset">Start over</button>
+      </div>
+
+      <div class="ibps-sidebar-body">
+        <div class="tf-field">
+          <span class="tf-label">Document Preset</span>
+          <div class="ibps-presets" id="ibps-presets" role="group" aria-label="IBPS document presets">
+            <button type="button" class="ibps-preset-btn is-active" data-slug="ibps-declaration" data-w="800" data-h="400" data-min="50" data-max="100" data-dpi="200">Declaration (800&#215;400)</button>
+            <button type="button" class="ibps-preset-btn" data-slug="ibps-signature" data-w="140" data-h="60" data-min="10" data-max="20" data-dpi="200">Signature (140&#215;60)</button>
+            <button type="button" class="ibps-preset-btn" data-slug="ibps-thumb" data-w="240" data-h="240" data-min="20" data-max="50" data-dpi="200">Left Thumb (240&#215;240)</button>
+            <button type="button" class="ibps-preset-btn" data-slug="ibps-photo" data-w="200" data-h="230" data-min="20" data-max="50" data-dpi="200">IBPS Photo (200&#215;230)</button>
+            <button type="button" class="ibps-preset-btn" data-slug="ssc-signature" data-w="151" data-h="76" data-min="10" data-max="20" data-dpi="200">SSC Sign (4&#215;2cm)</button>
+          </div>
+        </div>
+
+        <div class="ibps-row-2">
+          <div class="tf-field">
+            <label class="tf-label" for="ibps-width">Width (px)</label>
+            <input type="number" id="ibps-width" class="tf-input" value="800" min="60" max="2000"/>
+          </div>
+          <div class="tf-field">
+            <label class="tf-label" for="ibps-height">Height (px)</label>
+            <input type="number" id="ibps-height" class="tf-input" value="400" min="40" max="2000"/>
+          </div>
+        </div>
+
+        <div class="ibps-row-2">
+          <div class="tf-field">
+            <label class="tf-label" for="ibps-min-kb">Min Size (KB)</label>
+            <input type="number" id="ibps-min-kb" class="tf-input" value="50" min="5" max="500"/>
+          </div>
+          <div class="tf-field">
+            <label class="tf-label" for="ibps-max-kb">Max Size (KB)</label>
+            <input type="number" id="ibps-max-kb" class="tf-input" value="100" min="10" max="1000"/>
+          </div>
+        </div>
+
+        <div class="ibps-row-2">
+          <div class="tf-field">
+            <label class="tf-label" for="ibps-fit">Image Framing</label>
+            <select id="ibps-fit" class="tf-select">
+              <option value="contain" selected="selected">Fit All Text (Safe)</option>
+              <option value="cover">Fill &amp; Crop Edges</option>
+              <option value="stretch">Exact Stretch</option>
+            </select>
+          </div>
+          <div class="tf-field">
+            <label class="tf-label" for="ibps-dpi">Output DPI</label>
+            <select id="ibps-dpi" class="tf-select">
+              <option value="200" selected="selected">200 DPI (IBPS/SBI)</option>
+              <option value="300">300 DPI (PAN/High)</option>
+              <option value="100">100 DPI (Standard)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ibps-checks">
+          <label><input type="checkbox" id="ibps-clean"/> Whiten grey paper background (for phone photos)</label>
+          <label><input type="checkbox" id="ibps-pad" checked="checked"/> Keep strictly above Min KB (fixes "file too small" error)</label>
+        </div>
+      </div>
+
+      <div class="ibps-sidebar-foot">
+        <button type="button" class="ibps-download-btn" id="ibps-download">
+          <span>Download 200 DPI JPG</span>
+          <span aria-hidden="true">&#8594;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+(function () {
+  'use strict';
+
+  var fileInput = document.getElementById('ibps-file');
+  var landing = document.getElementById('ibps-landing');
+  var selectBtn = document.getElementById('ibps-select-btn');
+  var editor = document.getElementById('ibps-editor');
+  var canvasPane = document.getElementById('ibps-canvas-pane');
+  var changeBtn = document.getElementById('ibps-change-btn');
+  var rotateBtn = document.getElementById('ibps-rotate-btn');
+  var resetBtn = document.getElementById('ibps-reset');
+  var downloadBtn = document.getElementById('ibps-download');
+  var canvas = document.getElementById('ibps-canvas');
+  var presetsWrap = document.getElementById('ibps-presets');
+  var metaDot = document.getElementById('ibps-meta-dot');
+  var metaText = document.getElementById('ibps-meta-text');
+  var widthInput = document.getElementById('ibps-width');
+  var heightInput = document.getElementById('ibps-height');
+  var minKbInput = document.getElementById('ibps-min-kb');
+  var maxKbInput = document.getElementById('ibps-max-kb');
+  var fitSelect = document.getElementById('ibps-fit');
+  var dpiSelect = document.getElementById('ibps-dpi');
+  var cleanCheck = document.getElementById('ibps-clean');
+  var padCheck = document.getElementById('ibps-pad');
+
+  if (!canvas || !fileInput) return;
+
+  var loadedImg = null;
+  var rotationDeg = 0;
+  var currentSlug = 'ibps-declaration';
+  var latestBlobUrl = null;
+  var latestSizeKb = 0;
+
+  function dataUrlToUint8(dataUrl) {
+    var bstr = atob(dataUrl.split(',')[1] || '');
+    var len = bstr.length;
+    var u8 = new Uint8Array(len);
+    for (var i = 0; i < len; i++) u8[i] = bstr.charCodeAt(i);
+    return u8;
+  }
+
+  /* Write exact JFIF APP0 DPI metadata (e.g. 200 DPI) into JPEG binary header */
+  function setJpegDpi(bytes, dpi) {
+    if (bytes.length < 20 || bytes[0] !== 0xFF || bytes[1] !== 0xD8) return bytes;
+    var dpiHi = (dpi >> 8) & 0xFF;
+    var dpiLo = dpi & 0xFF;
+
+    /* If standard JFIF APP0 marker already exists at byte 2 */
+    if (bytes[2] === 0xFF && bytes[3] === 0xE0 &&
+        bytes[6] === 0x4A && bytes[7] === 0x46 && bytes[8] === 0x49 && bytes[9] === 0x46 && bytes[10] === 0x00) {
+      var out = new Uint8Array(bytes);
+      out[13] = 1;       /* Units = pixels per inch */
+      out[14] = dpiHi;   /* Xdensity high */
+      out[15] = dpiLo;   /* Xdensity low */
+      out[16] = dpiHi;   /* Ydensity high */
+      out[17] = dpiLo;   /* Ydensity low */
+      return out;
+    }
+
+    /* Otherwise insert a fresh 18-byte JFIF APP0 segment right after SOI (FF D8) */
+    var app0 = new Uint8Array([
+      0xFF, 0xE0, 0x00, 0x10,
+      0x4A, 0x46, 0x49, 0x46, 0x00,
+      0x01, 0x01, 0x01,
+      dpiHi, dpiLo, dpiHi, dpiLo,
+      0x00, 0x00
+    ]);
+    var merged = new Uint8Array(bytes.length + app0.length);
+    merged.set(bytes.subarray(0, 2), 0);
+    merged.set(app0, 2);
+    merged.set(bytes.subarray(2), 2 + app0.length);
+    return merged;
+  }
+
+  /* If clean white document is below IBPS Min KB even at max JPEG quality,
+     insert standard JPEG COM (0xFF 0xFE) comment blocks before EOI (0xFF 0xD9) */
+  function padJpegToMinBytes(bytes, targetMinBytes) {
+    if (bytes.length >= targetMinBytes || bytes.length < 20) return bytes;
+    var insertPos = bytes.length - 2;
+    if (bytes[insertPos] !== 0xFF || bytes[insertPos + 1] !== 0xD9) return bytes;
+
+    var needed = targetMinBytes - bytes.length;
+    var chunks = [];
+    while (needed > 0) {
+      var payloadLen = Math.min(needed - 4, 60000);
+      if (payloadLen < 1) payloadLen = 1;
+      var segLen = payloadLen + 2;
+      var seg = new Uint8Array(payloadLen + 4);
+      seg[0] = 0xFF;
+      seg[1] = 0xFE;
+      seg[2] = (segLen >> 8) & 0xFF;
+      seg[3] = segLen & 0xFF;
+      for (var i = 0; i < payloadLen; i++) seg[4 + i] = 0x20;
+      chunks.push(seg);
+      needed -= seg.length;
+    }
+
+    var totalExtra = 0;
+    for (var c = 0; c < chunks.length; c++) totalExtra += chunks[c].length;
+
+    var out = new Uint8Array(bytes.length + totalExtra);
+    out.set(bytes.subarray(0, insertPos), 0);
+    var offset = insertPos;
+    for (var j = 0; j < chunks.length; j++) {
+      out.set(chunks[j], offset);
+      offset += chunks[j].length;
+    }
+    out.set(bytes.subarray(insertPos), offset);
+    return out;
+  }
+
+  function applyPaperCleanup(ctx, w, h) {
+    var imgData = ctx.getImageData(0, 0, w, h);
+    var d = imgData.data;
+    for (var i = 0; i < d.length; i += 4) {
+      var r = d[i], g = d[i + 1], b = d[i + 2];
+      var lum = 0.299 * r + 0.587 * g + 0.114 * b;
+      if (lum > 175) {
+        d[i] = 255;
+        d[i + 1] = 255;
+        d[i + 2] = 255;
+      } else {
+        /* Slightly deepen pen ink contrast while keeping blue/black ink natural */
+        d[i] = Math.max(0, Math.round(r * 0.78));
+        d[i + 1] = Math.max(0, Math.round(g * 0.78));
+        d[i + 2] = Math.max(0, Math.round(b * 0.82));
+      }
+    }
+    ctx.putImageData(imgData, 0, 0);
+  }
+
+  function encodeForRange(cvs, minKb, maxKb, dpi, allowPad) {
+    var safeMin = Math.max(5, Math.min(minKb, maxKb - 2));
+    var safeMax = Math.max(safeMin + 2, maxKb);
+    /* Aim comfortably below Max KB (e.g. 92% of max) so portal never rejects rounding */
+    var ceilingBytes = Math.floor(safeMax * 1024 * 0.94);
+    var floorBytes = Math.ceil(safeMin * 1024 * 1.08);
+
+    var bestBytes = setJpegDpi(dataUrlToUint8(cvs.toDataURL('image/jpeg', 0.96)), dpi);
+    if (bestBytes.length > ceilingBytes) {
+      var low = 0.08;
+      var high = 0.95;
+      bestBytes = setJpegDpi(dataUrlToUint8(cvs.toDataURL('image/jpeg', low)), dpi);
+      for (var i = 0; i < 9; i++) {
+        var mid = (low + high) / 2;
+        var testBytes = setJpegDpi(dataUrlToUint8(cvs.toDataURL('image/jpeg', mid)), dpi);
+        if (testBytes.length <= ceilingBytes) {
+          bestBytes = testBytes;
+          low = mid;
+        } else {
+          high = mid;
+        }
+      }
+    }
+
+    if (allowPad && bestBytes.length < floorBytes) {
+      var targetBytes = Math.min(ceilingBytes, floorBytes);
+      bestBytes = padJpegToMinBytes(bestBytes, targetBytes);
+    }
+
+    return bestBytes;
+  }
+
+  function renderDocument() {
+    if (!loadedImg) return;
+
+    var w = Math.max(60, Math.min(2000, parseInt(widthInput.value, 10) || 800));
+    var h = Math.max(40, Math.min(2000, parseInt(heightInput.value, 10) || 400));
+    var minKb = Math.max(5, Math.min(500, parseInt(minKbInput.value, 10) || 50));
+    var maxKb = Math.max(minKb + 2, Math.min(1000, parseInt(maxKbInput.value, 10) || 100));
+    var dpi = parseInt(dpiSelect.value, 10) || 200;
+
+    /* Build rotated offscreen source first */
+    var rawW = loadedImg.naturalWidth || loadedImg.width;
+    var rawH = loadedImg.naturalHeight || loadedImg.height;
+    var rotated = (rotationDeg === 90 || rotationDeg === 270);
+    var srcCvs = document.createElement('canvas');
+    srcCvs.width = rotated ? rawH : rawW;
+    srcCvs.height = rotated ? rawW : rawH;
+    var sCtx = srcCvs.getContext('2d');
+    sCtx.fillStyle = '#FFFFFF';
+    sCtx.fillRect(0, 0, srcCvs.width, srcCvs.height);
+    sCtx.translate(srcCvs.width / 2, srcCvs.height / 2);
+    sCtx.rotate((rotationDeg * Math.PI) / 180);
+    sCtx.drawImage(loadedImg, -rawW / 2, -rawH / 2);
+
+    canvas.width = w;
+    canvas.height = h;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, w, h);
+
+    var mode = fitSelect.value;
+    var imgRatio = srcCvs.width / srcCvs.height;
+    var boxRatio = w / h;
+
+    if (mode === 'stretch') {
+      ctx.drawImage(srcCvs, 0, 0, w, h);
+    } else if (mode === 'cover') {
+      var sx = 0, sy = 0, sw = srcCvs.width, sh = srcCvs.height;
+      if (imgRatio > boxRatio) {
+        sw = srcCvs.height * boxRatio;
+        sx = (srcCvs.width - sw) / 2;
+      } else {
+        sh = srcCvs.width / boxRatio;
+        sy = (srcCvs.height - sh) / 2;
+      }
+      ctx.drawImage(srcCvs, sx, sy, sw, sh, 0, 0, w, h);
+    } else {
+      var drawW = w, drawH = h, dx = 0, dy = 0;
+      if (imgRatio > boxRatio) {
+        drawH = w / imgRatio;
+        dy = (h - drawH) / 2;
+      } else {
+        drawW = h * imgRatio;
+        dx = (w - drawW) / 2;
+      }
+      ctx.drawImage(srcCvs, dx, dy, drawW, drawH);
+    }
+
+    if (cleanCheck.checked) {
+      applyPaperCleanup(ctx, w, h);
+    }
+
+    var finalBytes = encodeForRange(canvas, minKb, maxKb, dpi, padCheck.checked);
+    var blob = new Blob([finalBytes], { type: 'image/jpeg' });
+    latestSizeKb = Math.round((blob.size / 1024) * 10) / 10;
+
+    if (latestBlobUrl) URL.revokeObjectURL(latestBlobUrl);
+    latestBlobUrl = URL.createObjectURL(blob);
+
+    var inRange = latestSizeKb >= minKb && latestSizeKb <= maxKb;
+    metaText.textContent = latestSizeKb + ' KB \u00b7 ' + w + '\u00d7' + h + ' px \u00b7 ' + dpi + ' DPI';
+    metaDot.classList.toggle('is-warn', !inRange);
+    downloadBtn.querySelector('span').textContent = 'Download ' + dpi + ' DPI JPG';
+  }
+
+  function handleFile(file) {
+    if (!file || !file.type.match(/^image\//)) {
+      if (window.ToolForge) window.ToolForge.toast('Please select a valid JPG, PNG, or WebP image');
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      var img = new Image();
+      img.onload = function () {
+        loadedImg = img;
+        rotationDeg = 0;
+        landing.classList.add('is-hidden');
+        editor.classList.add('is-active');
+        renderDocument();
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function bindDrop(el) {
+    el.addEventListener('dragover', function (e) {
+      e.preventDefault();
+      el.classList.add('is-dragover');
+    });
+    el.addEventListener('dragleave', function () {
+      el.classList.remove('is-dragover');
+    });
+    el.addEventListener('drop', function (e) {
+      e.preventDefault();
+      el.classList.remove('is-dragover');
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleFile(e.dataTransfer.files[0]);
+      }
+    });
+  }
+
+  selectBtn.addEventListener('click', function () { fileInput.click(); });
+  changeBtn.addEventListener('click', function () { fileInput.click(); });
+  fileInput.addEventListener('change', function () {
+    if (fileInput.files && fileInput.files[0]) handleFile(fileInput.files[0]);
+  });
+  bindDrop(landing);
+  bindDrop(canvasPane);
+
+  rotateBtn.addEventListener('click', function () {
+    if (!loadedImg) return;
+    rotationDeg = (rotationDeg + 90) % 360;
+    renderDocument();
+  });
+
+  presetsWrap.addEventListener('click', function (e) {
+    var btn = e.target.closest('.ibps-preset-btn');
+    if (!btn) return;
+    presetsWrap.querySelectorAll('.ibps-preset-btn').forEach(function (b) {
+      b.classList.toggle('is-active', b === btn);
+    });
+    currentSlug = btn.getAttribute('data-slug') || 'ibps-doc';
+    widthInput.value = btn.getAttribute('data-w');
+    heightInput.value = btn.getAttribute('data-h');
+    minKbInput.value = btn.getAttribute('data-min');
+    maxKbInput.value = btn.getAttribute('data-max');
+    dpiSelect.value = btn.getAttribute('data-dpi') || '200';
+    renderDocument();
+  });
+
+  [widthInput, heightInput, minKbInput, maxKbInput, fitSelect, dpiSelect, cleanCheck, padCheck].forEach(function (el) {
+    el.addEventListener('input', renderDocument);
+    el.addEventListener('change', renderDocument);
+  });
+
+  downloadBtn.addEventListener('click', function () {
+    if (!latestBlobUrl) return;
+    var a = document.createElement('a');
+    a.href = latestBlobUrl;
+    a.download = currentSlug + '-' + widthInput.value + 'x' + heightInput.value + '-' + Math.round(latestSizeKb) + 'kb.jpg';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    if (window.ToolForge) window.ToolForge.toast('Downloaded (' + latestSizeKb + ' KB, ' + dpiSelect.value + ' DPI)');
+  });
+
+  resetBtn.addEventListener('click', function () {
+    loadedImg = null;
+    rotationDeg = 0;
+    fileInput.value = '';
+    editor.classList.remove('is-active');
+    landing.classList.remove('is-hidden');
+  });
+
+  /* Copy official IBPS declaration text button */
+  var copyDecBtn = document.getElementById('ibps-copy-dec');
+  var decTextEl = document.getElementById('ibps-dec-text');
+  if (copyDecBtn && decTextEl) {
+    copyDecBtn.addEventListener('click', function () {
+      var txt = decTextEl.textContent.trim();
+      if (window.ToolForge) {
+        window.ToolForge.copyText(txt, copyDecBtn);
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt);
+      }
+    });
+  }
+})();
+</script>
+
+<h2>Official IBPS &amp; SBI Handwritten Declaration Text (Copy &amp; Write on White Paper)</h2>
+<p>Before uploading, write the following declaration in your own handwriting in <strong>English</strong> using a <strong>black ink pen</strong> on plain white unruled paper (do not write in ALL CAPITAL letters):</p>
+
+<div class="ibps-copy-box">
+  <p id="ibps-dec-text">&#8220;I, [Your Full Name], hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required.&#8221;</p>
+  <button type="button" class="ibps-copy-btn" id="ibps-copy-dec">Copy Declaration Text</button>
+</div>
+
+<h2>IBPS PO, Clerk, RRB &amp; SBI Document Size Chart (200 DPI)</h2>
+<div class="tf-table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Document Type</th>
+        <th>Exact Dimensions</th>
+        <th>File Size Limit</th>
+        <th>DPI &amp; Format</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Handwritten Declaration</td>
+        <td>800 &#215; 400 px (10 &#215; 5 cm)</td>
+        <td>50 KB &#8211; 100 KB</td>
+        <td>200 DPI &#183; JPG</td>
+      </tr>
+      <tr>
+        <td>Signature (Black Ink)</td>
+        <td>140 &#215; 60 px</td>
+        <td>10 KB &#8211; 20 KB</td>
+        <td>200 DPI &#183; JPG</td>
+      </tr>
+      <tr>
+        <td>Left Thumb Impression</td>
+        <td>240 &#215; 240 px (3 &#215; 3 cm)</td>
+        <td>20 KB &#8211; 50 KB</td>
+        <td>200 DPI &#183; JPG</td>
+      </tr>
+      <tr>
+        <td>Passport Photograph</td>
+        <td>200 &#215; 230 px</td>
+        <td>20 KB &#8211; 50 KB</td>
+        <td>200 DPI &#183; JPG</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>How to Resize IBPS Handwritten Declaration to 800&#215;400 &amp; 50KB&#8211;100KB</h2>
+<ol>
+  <li><strong>Take a clear photo on white paper:</strong> Crop tightly around your handwritten declaration or signature in good light.</li>
+  <li><strong>Upload your image:</strong> Click <strong>Select Declaration or Signature</strong> above. If your phone saved the photo sideways, tap <strong>Rotate 90&#176;</strong>.</li>
+  <li><strong>Pick your document preset:</strong> Choose <strong>Declaration (800&#215;400)</strong>, <strong>Signature (140&#215;60)</strong>, or <strong>Left Thumb (240&#215;240)</strong>.</li>
+  <li><strong>Optional paper cleanup:</strong> Turn on <strong>Whiten grey paper background</strong> if your phone photo looks dull or shadowy.</li>
+  <li><strong>Download 200 DPI JPG:</strong> Verify the green status pill shows your file is inside the exact KB range and click <strong>Download 200 DPI JPG</strong>.</li>
+</ol>
+
+<h2>Frequently Asked Questions</h2>
+
+<details>
+  <summary>Why does the IBPS portal reject my declaration for being under 50 KB?</summary>
+  <p>A clean white-paper scan often compresses down to 25 KB&#8211;40 KB, which fails IBPS&#8217;s minimum 50 KB check. Keep <strong>Keep strictly above Min KB</strong> checked so the tool outputs a valid 200 DPI JPG strictly inside the 50 KB&#8211;100 KB range.</p>
+</details>
+
+<details>
+  <summary>Does this tool really set 200 DPI inside the JPG file?</summary>
+  <p>Yes. Standard browser canvas exports default to 96 DPI, but this tool writes the exact <strong>200 DPI JFIF header metadata</strong> directly into your downloaded JPG file inside your browser.</p>
+</details>
+
+<details>
+  <summary>Can I write the IBPS handwritten declaration in capital letters or blue ink?</summary>
+  <p>No. IBPS guidelines strictly require black ink on white paper in normal running handwriting (not ALL CAPS). Signatures written in ALL CAPS are also rejected.</p>
+</details>
+
+<details>
+  <summary>Is my signature or thumb impression uploaded to any server?</summary>
+  <p>No. All resizing, rotation, paper cleanup, and 200 DPI JPEG encoding happen 100% locally inside your browser. Your personal documents never leave your device.</p>
+</details>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does the IBPS portal reject my declaration for being under 50 KB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A clean white-paper scan often compresses to 25 KB to 40 KB, which fails the IBPS minimum 50 KB requirement. Keeping the Min KB option enabled ensures your 200 DPI JPG lands cleanly between 50 KB and 100 KB."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this tool really set 200 DPI inside the JPG file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The tool writes exact 200 DPI JFIF header metadata directly into the downloaded JPG binary inside your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I write the IBPS handwritten declaration in capital letters or blue ink?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. IBPS guidelines require black ink on plain white paper in normal handwriting, not in all capital letters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my signature or thumb impression uploaded to any server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Resizing, rotation, paper whitening, and 200 DPI JPEG encoding all run 100 percent locally in your browser without uploading files to any server."
+      }
+    }
+  ]
+}
+</script>
