@@ -1,0 +1,876 @@
+<!--
+================================================================================
+TOOL #3 — BLOGGER POST PUBLISHING SETTINGS (DO NOT PASTE THIS COMMENT BLOCK)
+================================================================================
+Post Title:        PAN Card Photo & Signature Resizer (NSDL 200 DPI & UTIITSL 300/600 DPI)
+Custom Permalink:  pan-card-photo-signature-resizer-nsdl-utiitsl
+Labels:            Image Tools, Exam Tools
+Search Description: Resize PAN card photo to 213×213 px (300 DPI, under 30 KB) and signature to 400×200 px (600 DPI, under 60 KB) for UTIITSL, or NSDL Protean 200 DPI under 50 KB free online.
+================================================================================
+COPY EVERYTHING BELOW THIS LINE INTO BLOGGER POST -> HTML VIEW
+================================================================================
+-->
+
+<div class="tf-tool" id="tf-pan-app">
+  <style>
+    .pan-file-input {
+      display: none;
+    }
+
+    /* STAGE 1: iLovePDF Zero-Card Upload Screen */
+    .pan-landing {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px 16px 46px;
+      border-radius: 14px;
+      transition: background-color 160ms ease, outline-color 160ms ease;
+    }
+
+    .pan-landing.is-dragover {
+      background: var(--main-soft);
+      outline: 2px dashed var(--main-color);
+      outline-offset: -4px;
+    }
+
+    .pan-landing.is-hidden {
+      display: none;
+    }
+
+    .pan-subtitle {
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      max-width: 620px;
+      margin: 0 auto 28px;
+    }
+
+    .pan-select-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-width: 300px;
+      max-width: 100%;
+      height: 66px;
+      padding: 0 36px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--main-color);
+      color: #FFFFFF;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(229, 50, 45, 0.28);
+      transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    }
+
+    .pan-select-btn:hover {
+      background: var(--main-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(229, 50, 45, 0.34);
+    }
+
+    .pan-drop-note {
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .pan-privacy-note {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      opacity: 0.85;
+    }
+
+    /* STAGE 2: iLovePDF Split Studio */
+    .pan-editor {
+      display: none;
+      grid-template-columns: minmax(0, 1fr) 370px;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pan-editor.is-active {
+      display: grid;
+    }
+
+    .pan-canvas-pane {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 450px;
+      padding: 32px 24px;
+      background: var(--bg-page);
+      border-right: 1px solid var(--border-color);
+    }
+
+    .pan-canvas-pane.is-dragover {
+      background: var(--main-soft);
+    }
+
+    .pan-stage {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pan-stage canvas {
+      max-width: 100%;
+      max-height: 320px;
+      width: auto;
+      height: auto;
+      display: block;
+      background: #FFFFFF;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.13);
+    }
+
+    .pan-canvas-bar {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+    }
+
+    .pan-size-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      font-family: var(--mono-font);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .pan-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16A34A;
+      flex-shrink: 0;
+    }
+
+    .pan-dot.is-warn {
+      background: #D97706;
+    }
+
+    .pan-tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 140ms ease, color 140ms ease;
+    }
+
+    .pan-tool-btn:hover {
+      border-color: var(--main-color);
+      color: var(--main-color);
+    }
+
+    /* Right White Options Sidebar */
+    .pan-sidebar {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+      min-width: 0;
+    }
+
+    .pan-sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .pan-sidebar-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+
+    .pan-reset-link {
+      border: 0;
+      background: transparent;
+      padding: 4px 6px;
+      color: var(--ink-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pan-reset-link:hover {
+      color: var(--main-color);
+    }
+
+    .pan-sidebar-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .pan-presets {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .pan-preset-btn {
+      padding: 8px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+      text-align: left;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+
+    .pan-preset-btn small {
+      display: block;
+      font-family: var(--mono-font);
+      font-size: 10.5px;
+      font-weight: 500;
+      opacity: 0.78;
+      margin-top: 2px;
+    }
+
+    .pan-preset-btn:hover {
+      border-color: var(--main-color);
+      color: var(--main-color);
+    }
+
+    .pan-preset-btn.is-active {
+      background: var(--main-color);
+      border-color: var(--main-color);
+      color: #FFFFFF;
+    }
+
+    .pan-preset-btn.is-active small {
+      opacity: 0.92;
+    }
+
+    .pan-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .pan-checks {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 2px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .pan-checks label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .pan-checks input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--main-color);
+      cursor: pointer;
+    }
+
+    .pan-sidebar-foot {
+      padding: 16px 20px 20px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .pan-download-btn {
+      width: 100%;
+      height: 52px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--main-color);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(229, 50, 45, 0.25);
+      transition: background-color 150ms ease, transform 150ms ease;
+    }
+
+    .pan-download-btn:hover {
+      background: var(--main-hover);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 919px) {
+      .pan-editor {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .pan-canvas-pane {
+        min-height: 260px;
+        padding: 24px 16px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border-color);
+      }
+      .pan-stage canvas {
+        max-height: 240px;
+      }
+    }
+
+    @media (max-width: 599px) {
+      .pan-landing {
+        padding: 12px 6px 34px;
+      }
+      .pan-subtitle {
+        font-size: 15px;
+        margin-bottom: 22px;
+      }
+      .pan-select-btn {
+        width: 100%;
+        min-width: 0;
+        height: 60px;
+        font-size: 17.5px;
+        padding: 0 18px;
+      }
+      .pan-sidebar-head,
+      .pan-sidebar-body,
+      .pan-sidebar-foot {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+  </style>
+
+  <input type="file" id="pan-file" class="pan-file-input" accept="image/jpeg,image/png,image/webp"/>
+
+  <!-- STAGE 1: Pure iLovePDF Upload Screen -->
+  <div class="pan-landing" id="pan-landing">
+    <p class="pan-subtitle">Resize PAN card photo to 213&#215;213 px (300 DPI, max 30 KB) and signature to 400&#215;200 px (600 DPI, max 60 KB) for UTIITSL, or NSDL Protean 200 DPI specs instantly.</p>
+    <button type="button" class="pan-select-btn" id="pan-select-btn">
+      <span>Select PAN Photo or Signature</span>
+    </button>
+    <div class="pan-drop-note">or drop JPG / PNG image here</div>
+    <div class="pan-privacy-note">100% browser-based &#183; Exact 200 / 300 / 600 DPI JPG metadata &#183; Never uploaded</div>
+  </div>
+
+  <!-- STAGE 2: iLovePDF Split Editor -->
+  <div class="pan-editor" id="pan-editor">
+    <div class="pan-canvas-pane" id="pan-canvas-pane">
+      <div class="pan-stage">
+        <canvas id="pan-canvas"></canvas>
+      </div>
+      <div class="pan-canvas-bar">
+        <span class="pan-size-pill">
+          <span class="pan-dot" id="pan-meta-dot"></span>
+          <span id="pan-meta-text">0 KB &#183; 213&#215;213 px &#183; 300 DPI</span>
+        </span>
+        <button type="button" class="pan-tool-btn" id="pan-rotate-btn">&#8635; Rotate 90&#176;</button>
+        <button type="button" class="pan-tool-btn" id="pan-change-btn">+ Change image</button>
+      </div>
+    </div>
+
+    <div class="pan-sidebar">
+      <div class="pan-sidebar-head">
+        <h2 class="pan-sidebar-title">PAN Card Options</h2>
+        <button type="button" class="pan-reset-link" id="pan-reset">Start over</button>
+      </div>
+
+      <div class="pan-sidebar-body">
+        <div class="tf-field">
+          <span class="tf-label">Choose Portal Preset</span>
+          <div class="pan-presets" id="pan-presets" role="group" aria-label="PAN card portal presets">
+            <button type="button" class="pan-preset-btn is-active" data-slug="utiitsl-photo" data-w="213" data-h="213" data-kb="28" data-dpi="300" data-fit="cover" data-bw="0">
+              UTIITSL Photo
+              <small>213&#215;213 &#183; 300 DPI &#183; &lt;30KB</small>
+            </button>
+            <button type="button" class="pan-preset-btn" data-slug="utiitsl-signature" data-w="400" data-h="200" data-kb="55" data-dpi="600" data-fit="contain" data-bw="1">
+              UTIITSL Signature
+              <small>400&#215;200 &#183; 600 DPI &#183; &lt;60KB</small>
+            </button>
+            <button type="button" class="pan-preset-btn" data-slug="nsdl-photo" data-w="197" data-h="276" data-kb="45" data-dpi="200" data-fit="cover" data-bw="0">
+              NSDL Photo
+              <small>197&#215;276 &#183; 200 DPI &#183; &lt;50KB</small>
+            </button>
+            <button type="button" class="pan-preset-btn" data-slug="nsdl-signature" data-w="354" data-h="157" data-kb="45" data-dpi="200" data-fit="contain" data-bw="1">
+              NSDL Signature
+              <small>354&#215;157 &#183; 200 DPI &#183; &lt;50KB</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="pan-row-2">
+          <div class="tf-field">
+            <label class="tf-label" for="pan-width">Width (px)</label>
+            <input type="number" id="pan-width" class="tf-input" value="213" min="80" max="1500"/>
+          </div>
+          <div class="tf-field">
+            <label class="tf-label" for="pan-height">Height (px)</label>
+            <input type="number" id="pan-height" class="tf-input" value="213" min="60" max="1500"/>
+          </div>
+        </div>
+
+        <div class="pan-row-2">
+          <div class="tf-field">
+            <label class="tf-label" for="pan-kb">Max File Size (KB)</label>
+            <input type="number" id="pan-kb" class="tf-input" value="28" min="5" max="300"/>
+          </div>
+          <div class="tf-field">
+            <label class="tf-label" for="pan-dpi">Exact DPI Header</label>
+            <select id="pan-dpi" class="tf-select">
+              <option value="300" selected="selected">300 DPI (UTIITSL Photo)</option>
+              <option value="600">600 DPI (UTIITSL Sign)</option>
+              <option value="200">200 DPI (NSDL Protean)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tf-field">
+          <label class="tf-label" for="pan-fit">Image Framing</label>
+          <select id="pan-fit" class="tf-select">
+            <option value="cover" selected="selected">Auto Fill (Smart Face Crop)</option>
+            <option value="contain">Fit Entire Image (Best for Signatures)</option>
+            <option value="stretch">Exact Stretch to Dimensions</option>
+          </select>
+        </div>
+
+        <div class="pan-checks">
+          <label><input type="checkbox" id="pan-bw"/> Black &amp; White clean ink (recommended for signatures)</label>
+        </div>
+      </div>
+
+      <div class="pan-sidebar-foot">
+        <button type="button" class="pan-download-btn" id="pan-download">
+          <span>Download 300 DPI JPG</span>
+          <span aria-hidden="true">&#8594;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+(function () {
+  'use strict';
+
+  var fileInput = document.getElementById('pan-file');
+  var landing = document.getElementById('pan-landing');
+  var selectBtn = document.getElementById('pan-select-btn');
+  var editor = document.getElementById('pan-editor');
+  var canvasPane = document.getElementById('pan-canvas-pane');
+  var changeBtn = document.getElementById('pan-change-btn');
+  var rotateBtn = document.getElementById('pan-rotate-btn');
+  var resetBtn = document.getElementById('pan-reset');
+  var downloadBtn = document.getElementById('pan-download');
+  var canvas = document.getElementById('pan-canvas');
+  var presetsWrap = document.getElementById('pan-presets');
+  var metaDot = document.getElementById('pan-meta-dot');
+  var metaText = document.getElementById('pan-meta-text');
+  var widthInput = document.getElementById('pan-width');
+  var heightInput = document.getElementById('pan-height');
+  var kbInput = document.getElementById('pan-kb');
+  var dpiSelect = document.getElementById('pan-dpi');
+  var fitSelect = document.getElementById('pan-fit');
+  var bwCheck = document.getElementById('pan-bw');
+
+  if (!canvas || !fileInput) return;
+
+  var loadedImg = null;
+  var rotationDeg = 0;
+  var currentSlug = 'utiitsl-photo';
+  var latestBlobUrl = null;
+  var latestSizeKb = 0;
+
+  function dataUrlToUint8(dataUrl) {
+    var bstr = atob(dataUrl.split(',')[1] || '');
+    var len = bstr.length;
+    var u8 = new Uint8Array(len);
+    for (var i = 0; i < len; i++) u8[i] = bstr.charCodeAt(i);
+    return u8;
+  }
+
+  /* Inject true JFIF APP0 DPI metadata (200 / 300 / 600 DPI) into JPEG binary */
+  function setJpegDpi(bytes, dpi) {
+    if (bytes.length < 20 || bytes[0] !== 0xFF || bytes[1] !== 0xD8) return bytes;
+    var dpiHi = (dpi >> 8) & 0xFF;
+    var dpiLo = dpi & 0xFF;
+
+    if (bytes[2] === 0xFF && bytes[3] === 0xE0 &&
+        bytes[6] === 0x4A && bytes[7] === 0x46 && bytes[8] === 0x49 && bytes[9] === 0x46 && bytes[10] === 0x00) {
+      var out = new Uint8Array(bytes);
+      out[13] = 1;
+      out[14] = dpiHi;
+      out[15] = dpiLo;
+      out[16] = dpiHi;
+      out[17] = dpiLo;
+      return out;
+    }
+
+    var app0 = new Uint8Array([
+      0xFF, 0xE0, 0x00, 0x10,
+      0x4A, 0x46, 0x49, 0x46, 0x00,
+      0x01, 0x01, 0x01,
+      dpiHi, dpiLo, dpiHi, dpiLo,
+      0x00, 0x00
+    ]);
+    var merged = new Uint8Array(bytes.length + app0.length);
+    merged.set(bytes.subarray(0, 2), 0);
+    merged.set(app0, 2);
+    merged.set(bytes.subarray(2), 2 + app0.length);
+    return merged;
+  }
+
+  function applyBwSignatureCleanup(ctx, w, h) {
+    var imgData = ctx.getImageData(0, 0, w, h);
+    var d = imgData.data;
+    for (var i = 0; i < d.length; i += 4) {
+      var lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+      var val;
+      if (lum > 178) {
+        val = 255;
+      } else if (lum < 95) {
+        val = 10;
+      } else {
+        val = Math.round(((lum - 95) / 83) * 245);
+      }
+      d[i] = val;
+      d[i + 1] = val;
+      d[i + 2] = val;
+    }
+    ctx.putImageData(imgData, 0, 0);
+  }
+
+  function compressUnderKb(cvs, maxKb, dpi) {
+    var targetBytes = Math.max(5, maxKb) * 1024;
+    var highBytes = setJpegDpi(dataUrlToUint8(cvs.toDataURL('image/jpeg', 0.95)), dpi);
+    if (highBytes.length <= targetBytes) {
+      return highBytes;
+    }
+
+    var low = 0.08;
+    var high = 0.94;
+    var bestBytes = setJpegDpi(dataUrlToUint8(cvs.toDataURL('image/jpeg', low)), dpi);
+
+    for (var i = 0; i < 9; i++) {
+      var mid = (low + high) / 2;
+      var testBytes = setJpegDpi(dataUrlToUint8(cvs.toDataURL('image/jpeg', mid)), dpi);
+      if (testBytes.length <= targetBytes) {
+        bestBytes = testBytes;
+        low = mid;
+      } else {
+        high = mid;
+      }
+    }
+    return bestBytes;
+  }
+
+  function renderPanImage() {
+    if (!loadedImg) return;
+
+    var w = Math.max(80, Math.min(1500, parseInt(widthInput.value, 10) || 213));
+    var h = Math.max(60, Math.min(1500, parseInt(heightInput.value, 10) || 213));
+    var maxKb = Math.max(5, Math.min(300, parseInt(kbInput.value, 10) || 28));
+    var dpi = parseInt(dpiSelect.value, 10) || 300;
+
+    var rawW = loadedImg.naturalWidth || loadedImg.width;
+    var rawH = loadedImg.naturalHeight || loadedImg.height;
+    var rotated = (rotationDeg === 90 || rotationDeg === 270);
+    var srcCvs = document.createElement('canvas');
+    srcCvs.width = rotated ? rawH : rawW;
+    srcCvs.height = rotated ? rawW : rawH;
+    var sCtx = srcCvs.getContext('2d');
+    sCtx.fillStyle = '#FFFFFF';
+    sCtx.fillRect(0, 0, srcCvs.width, srcCvs.height);
+    sCtx.translate(srcCvs.width / 2, srcCvs.height / 2);
+    sCtx.rotate((rotationDeg * Math.PI) / 180);
+    sCtx.drawImage(loadedImg, -rawW / 2, -rawH / 2);
+
+    canvas.width = w;
+    canvas.height = h;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, w, h);
+
+    var mode = fitSelect.value;
+    var imgRatio = srcCvs.width / srcCvs.height;
+    var boxRatio = w / h;
+
+    if (mode === 'stretch') {
+      ctx.drawImage(srcCvs, 0, 0, w, h);
+    } else if (mode === 'contain') {
+      var drawW = w, drawH = h, dx = 0, dy = 0;
+      if (imgRatio > boxRatio) {
+        drawH = w / imgRatio;
+        dy = (h - drawH) / 2;
+      } else {
+        drawW = h * imgRatio;
+        dx = (w - drawW) / 2;
+      }
+      ctx.drawImage(srcCvs, dx, dy, drawW, drawH);
+    } else {
+      var sx = 0, sy = 0, sw = srcCvs.width, sh = srcCvs.height;
+      if (imgRatio > boxRatio) {
+        sw = srcCvs.height * boxRatio;
+        sx = (srcCvs.width - sw) / 2;
+      } else {
+        sh = srcCvs.width / boxRatio;
+        sy = (srcCvs.height - sh) * 0.22;
+      }
+      ctx.drawImage(srcCvs, sx, sy, sw, sh, 0, 0, w, h);
+    }
+
+    if (bwCheck.checked) {
+      applyBwSignatureCleanup(ctx, w, h);
+    }
+
+    var finalBytes = compressUnderKb(canvas, maxKb, dpi);
+    var blob = new Blob([finalBytes], { type: 'image/jpeg' });
+    latestSizeKb = Math.round((blob.size / 1024) * 10) / 10;
+
+    if (latestBlobUrl) URL.revokeObjectURL(latestBlobUrl);
+    latestBlobUrl = URL.createObjectURL(blob);
+
+    metaText.textContent = latestSizeKb + ' KB \u00b7 ' + w + '\u00d7' + h + ' px \u00b7 ' + dpi + ' DPI';
+    metaDot.classList.toggle('is-warn', latestSizeKb > maxKb);
+    downloadBtn.querySelector('span').textContent = 'Download ' + dpi + ' DPI JPG';
+  }
+
+  function handleFile(file) {
+    if (!file || !file.type.match(/^image\//)) {
+      if (window.ToolForge) window.ToolForge.toast('Please select a valid JPG, PNG, or WebP image');
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      var img = new Image();
+      img.onload = function () {
+        loadedImg = img;
+        rotationDeg = 0;
+        landing.classList.add('is-hidden');
+        editor.classList.add('is-active');
+        renderPanImage();
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function bindDrop(el) {
+    el.addEventListener('dragover', function (e) {
+      e.preventDefault();
+      el.classList.add('is-dragover');
+    });
+    el.addEventListener('dragleave', function () {
+      el.classList.remove('is-dragover');
+    });
+    el.addEventListener('drop', function (e) {
+      e.preventDefault();
+      el.classList.remove('is-dragover');
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleFile(e.dataTransfer.files[0]);
+      }
+    });
+  }
+
+  selectBtn.addEventListener('click', function () { fileInput.click(); });
+  changeBtn.addEventListener('click', function () { fileInput.click(); });
+  fileInput.addEventListener('change', function () {
+    if (fileInput.files && fileInput.files[0]) handleFile(fileInput.files[0]);
+  });
+  bindDrop(landing);
+  bindDrop(canvasPane);
+
+  rotateBtn.addEventListener('click', function () {
+    if (!loadedImg) return;
+    rotationDeg = (rotationDeg + 90) % 360;
+    renderPanImage();
+  });
+
+  presetsWrap.addEventListener('click', function (e) {
+    var btn = e.target.closest('.pan-preset-btn');
+    if (!btn) return;
+    presetsWrap.querySelectorAll('.pan-preset-btn').forEach(function (b) {
+      b.classList.toggle('is-active', b === btn);
+    });
+    currentSlug = btn.getAttribute('data-slug') || 'pan-card';
+    widthInput.value = btn.getAttribute('data-w');
+    heightInput.value = btn.getAttribute('data-h');
+    kbInput.value = btn.getAttribute('data-kb');
+    dpiSelect.value = btn.getAttribute('data-dpi') || '300';
+    fitSelect.value = btn.getAttribute('data-fit') || 'cover';
+    bwCheck.checked = btn.getAttribute('data-bw') === '1';
+    renderPanImage();
+  });
+
+  [widthInput, heightInput, kbInput, dpiSelect, fitSelect, bwCheck].forEach(function (el) {
+    el.addEventListener('input', renderPanImage);
+    el.addEventListener('change', renderPanImage);
+  });
+
+  downloadBtn.addEventListener('click', function () {
+    if (!latestBlobUrl) return;
+    var a = document.createElement('a');
+    a.href = latestBlobUrl;
+    a.download = currentSlug + '-' + widthInput.value + 'x' + heightInput.value + '-' + dpiSelect.value + 'dpi.jpg';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    if (window.ToolForge) window.ToolForge.toast('Downloaded (' + latestSizeKb + ' KB, ' + dpiSelect.value + ' DPI)');
+  });
+
+  resetBtn.addEventListener('click', function () {
+    loadedImg = null;
+    rotationDeg = 0;
+    fileInput.value = '';
+    editor.classList.remove('is-active');
+    landing.classList.remove('is-hidden');
+  });
+})();
+</script>
+
+<h2>NSDL (Protean) vs UTIITSL PAN Card Photo &amp; Signature Size Chart</h2>
+<p>Both Indian PAN card portals&#8212;<strong>UTIITSL</strong> and <strong>NSDL (Protean)</strong>&#8212;strictly validate pixel dimensions, KB size, and embedded <strong>DPI metadata</strong> before accepting your application. Use the matching preset above to avoid upload errors.</p>
+
+<div class="tf-table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Portal &amp; Document</th>
+        <th>Dimensions</th>
+        <th>Required DPI</th>
+        <th>Max File Size</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>UTIITSL PAN Photo</td>
+        <td>213 &#215; 213 px (2.5 &#215; 2.5 cm)</td>
+        <td>300 DPI (Color JPG)</td>
+        <td>Up to 30 KB</td>
+      </tr>
+      <tr>
+        <td>UTIITSL PAN Signature</td>
+        <td>400 &#215; 200 px</td>
+        <td>600 DPI (Black &amp; White JPG)</td>
+        <td>Up to 60 KB</td>
+      </tr>
+      <tr>
+        <td>NSDL (Protean) PAN Photo</td>
+        <td>197 &#215; 276 px (2.5 &#215; 3.5 cm)</td>
+        <td>200 DPI (Color JPG)</td>
+        <td>Up to 50 KB</td>
+      </tr>
+      <tr>
+        <td>NSDL (Protean) PAN Signature</td>
+        <td>354 &#215; 157 px (4.5 &#215; 2.0 cm)</td>
+        <td>200 DPI (JPG)</td>
+        <td>Up to 50 KB</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>How to Resize Photo &amp; Signature for PAN Card Online</h2>
+<ol>
+  <li><strong>Select your photo or signature:</strong> Click <strong>Select PAN Photo or Signature</strong> (or drop your file). Everything runs locally inside your browser.</li>
+  <li><strong>Pick your portal preset:</strong> Tap <strong>UTIITSL Photo (213&#215;213, 300 DPI)</strong>, <strong>UTIITSL Signature (400&#215;200, 600 DPI)</strong>, <strong>NSDL Photo</strong>, or <strong>NSDL Signature</strong>.</li>
+  <li><strong>Adjust if needed:</strong> Use <strong>Rotate 90&#176;</strong> for sideways phone scans, and keep <strong>Black &amp; White clean ink</strong> turned on for crisp UTIITSL signatures.</li>
+  <li><strong>Download exact DPI JPG:</strong> Confirm the live KB size and DPI pill below the preview, then click <strong>Download DPI JPG</strong>.</li>
+</ol>
+
+<h2>Frequently Asked Questions</h2>
+
+<details>
+  <summary>Why does UTIITSL say &#8220;Photo should be 213&#215;213 pixels and 300 DPI&#8221;?</summary>
+  <p>Most ordinary online image resizers only change pixel width and height but leave the JPEG header at 96 DPI. This tool writes exact <strong>300 DPI</strong> (for UTIITSL photo) and <strong>600 DPI</strong> (for UTIITSL signature) directly into the JFIF file header so the portal accepts it on the first try.</p>
+</details>
+
+<details>
+  <summary>What is the difference between NSDL and UTIITSL PAN photo size?</summary>
+  <p><strong>UTIITSL</strong> requires a square <strong>213&#215;213 px</strong> photo at <strong>300 DPI</strong> under <strong>30 KB</strong>. <strong>NSDL (Protean)</strong> requires a rectangular <strong>2.5&#215;3.5 cm (197&#215;276 px)</strong> photo at <strong>200 DPI</strong> under <strong>50 KB</strong>.</p>
+</details>
+
+<details>
+  <summary>Should the PAN card signature be in black ink on white paper?</summary>
+  <p>Yes. Sign clearly with a black ballpoint pen on plain white unruled paper, take a well-lit photo, and select the <strong>UTIITSL Signature</strong> or <strong>NSDL Signature</strong> preset to convert it to crisp Black &amp; White at 600 DPI or 200 DPI.</p>
+</details>
+
+<details>
+  <summary>Are my PAN photo and signature stored on any server?</summary>
+  <p>No. Resizing, Black &amp; White conversion, compression, and 300/600 DPI binary header injection all happen 100% inside your browser. No file is ever uploaded.</p>
+</details>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does UTIITSL say Photo should be 213x213 pixels and 300 DPI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most image resizers leave the JPEG header at 96 DPI. This tool writes exact 300 DPI for UTIITSL photos and 600 DPI for UTIITSL signatures directly into the JFIF header so the portal accepts it cleanly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between NSDL and UTIITSL PAN photo size?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "UTIITSL requires a square 213x213 px photo at 300 DPI under 30 KB. NSDL Protean requires a rectangular 2.5x3.5 cm (197x276 px) photo at 200 DPI under 50 KB."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should the PAN card signature be in black ink on white paper?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Sign with black ink on plain white paper and use the UTIITSL Signature or NSDL Signature preset to output crisp Black and White at 600 DPI or 200 DPI."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my PAN photo and signature stored on any server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All image resizing, compression, and 200, 300, and 600 DPI JPEG encoding run 100 percent locally in your browser without uploading files."
+      }
+    }
+  ]
+}
+</script>
